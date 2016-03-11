@@ -1,5 +1,3 @@
-### How to use the Camomile plugin:
-
 1. Download the [plugin](https://github.com/pierreguillot/Camomile/releases).
 2. Put the binaries in the standard plugins folder.
 3. Open your DAW (re-scan the plugins if needed).
