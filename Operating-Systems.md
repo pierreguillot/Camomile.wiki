@@ -1,3 +1,0 @@
- - [x] Mac support (>= 10.9 - Mavericks)
- - [x] Linux support (32bit & 64bit)
- - [ ] Windows support
