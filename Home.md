@@ -5,4 +5,4 @@ Camomile is a dynamic plugin made with [Juce](http://www.juce.com) that allows t
 ![](https://cloud.githubusercontent.com/assets/1409918/13610631/ebdacae8-e55e-11e5-903c-fb3ad342adb8.png)
 
 * [Feature](Feature)
-* [Support](Support for OS and DAW)
+* [Support for OS and DAW](Support)
