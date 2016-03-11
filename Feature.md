@@ -1,6 +1,20 @@
-* Support for multiple plugin instances
-* Automatic creation of GUIs (toggle, slider, radio, comment and numbox)
-* Automatic recognition of parameters (name, label, range, size, etc.)
-* Up to 16 channels
-* Up to 32 parameters
-* Support for Midi
+- [x] Support for multiple plugin instances
+- [x] Automatic recognition and creation of GUIs 
+ - [ ] bang
+ - [x] toggle
+ - [x] slider
+ - [x] radio
+ - [x] comment
+ - [x] numbox
+ - [ ] canvas 
+- [x] Automatic recognition of parameters
+ - [x] name
+ - [x] label
+ - [x] minimum
+ - [x] maximum
+ - [x] size
+ - [ ] color
+ - [ ] font 
+- [x] Up to 16 channels
+- [x] Up to 32 parameters
+- [x] Support for MIDI 
