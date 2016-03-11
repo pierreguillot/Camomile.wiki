@@ -7,3 +7,4 @@ Camomile is a dynamic plugin made with [Juce](http://www.juce.com) that allows t
 * [Feature](Feature)
 * [Support for OS and DAW](Support)
 * [Known Issues](Issues)
+* [How to use the Camomile plugin](Use)
