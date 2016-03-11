@@ -16,5 +16,9 @@
  - [ ] color
  - [ ] font 
 - [x] Up to 16 channels
+ - [x] VST2
+ - [ ] VST3 (limited to 14 channels)
 - [x] Up to 32 parameters
 - [x] Support for MIDI 
+- [ ] Support for play head position
+- [ ] Support for BPM
