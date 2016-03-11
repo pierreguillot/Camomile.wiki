@@ -6,10 +6,3 @@ Camomile is a dynamic plugin made with [Juce](http://www.juce.com) that allows t
 
 * [Feature](Feature)
 * [Operating Systems](Operating Systems)
-#### Feature :
- - Support for multiple plugin instances
- - Automatic creation of GUIs (toggle, slider, radio, comment and numbox)
- - Automatic recognition of parameters (name, label, range, size, etc.)
- - Up to 16 channels
- - Up to 32 parameters
- - Support for Midi
