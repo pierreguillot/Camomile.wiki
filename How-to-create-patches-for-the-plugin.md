@@ -1,5 +1,3 @@
-### How to create a patch for the Camomile plugin:
-
 * Use the *adc~* and the *dac~* objects to receive and send the signal from the plugin. The maximum number of inputs and outputs supported is 16 but it should be enough for most of the applications.  
 ![](https://cloud.githubusercontent.com/assets/1409918/13610984/91081d12-e560-11e5-8abb-f924367ab6eb.png)    
 
