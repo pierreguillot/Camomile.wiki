@@ -3,12 +3,3 @@
 **Camomile is a dynamic plugin made with [Juce](http://www.juce.com) that allows to load and control [Pure Data](http://msp.ucsd.edu/software.html) patches inside a digital audio workstation.**
 
 ![](https://cloud.githubusercontent.com/assets/1409918/13610631/ebdacae8-e55e-11e5-903c-fb3ad342adb8.png)
-
-[Feature](Feature)  
-[Download](https://github.com/pierreguillot/Camomile/releases)  
-[Use the plugin](How to use the plugin)  
-[Create patches](How to create patches for the plugin)  
-[Support](Support for OS and DAW)  
-[Compilation](Compilation)  
-[Issues](Known Issues)  
-[Credits](Credits)  
