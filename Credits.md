@@ -9,4 +9,4 @@
 #### Credits:
  - [Pure Data](http://msp.ucsd.edu/software.html) by Miller Puckette
  - [Juce](https://www.juce.com/) by ROLI Ltd.
- - [VST PlugIn](http://www.steinberg.net/en/company/developers.html) Technology by Steinberg Media Technologies
+ - [VST PlugIn Technology](http://www.steinberg.net/en/company/developers.html) by Steinberg Media Technologies
