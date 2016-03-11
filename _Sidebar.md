@@ -1,0 +1,6 @@
+[Feature](Feature)  
+[Download](https://github.com/pierreguillot/Camomile/releases)  
+[How to use the Camomile plugin](Use)  
+[How to create a patch for the Camomile plugin](Create)  
+[Support for OS and DAW](Support)  
+[Known Issues](Issues)  
