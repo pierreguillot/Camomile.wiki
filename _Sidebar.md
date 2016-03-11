@@ -5,5 +5,5 @@
 * [Create patches](How to create patches for the plugin)  
 * [Support](Support for OS and DAW)  
 * [Compilation](Compilation)  
-* [Known Issues](Issues)  
+* [Issues](Known Issues)  
 * [Credits](Credits)  
