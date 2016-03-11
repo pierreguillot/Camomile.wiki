@@ -4,6 +4,8 @@ Camomile is a dynamic plugin made with [Juce](http://www.juce.com) that allows t
 
 ![](https://cloud.githubusercontent.com/assets/1409918/13610631/ebdacae8-e55e-11e5-903c-fb3ad342adb8.png)
 
+* [Feature](Feature)
+* [Operating Systems](Operating Systems)
 #### Feature :
  - Support for multiple plugin instances
  - Automatic creation of GUIs (toggle, slider, radio, comment and numbox)
