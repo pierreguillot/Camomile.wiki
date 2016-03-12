@@ -40,5 +40,5 @@
     - Put the 32bit lib file in *ThirdParty/PthreadWindows/lib/x86*. 
     - Put the 64bit lib file in *ThirdParty/PthreadWindows/lib/x64*. 
     - Put the *pthread.h* and *sched* in *ThirdParty/PthreadWindows/include*. 
-  - Use the Visual Studio project. Important, for the moment Pure data does not support Windows 64bit, the only reason is t_int should be a long long in 64bit, so replace the definition as explained [here](https://github.com/pure-data/pure-data/pull/7) to compile. 
+  - Use the Visual Studio project. Important, for the moment Pure data does not support Windows 64bit, the only reason is that t_int should be a long long in 64bit instead of long, so replace the definition as explained [here](https://github.com/pure-data/pure-data/pull/7) to compile. 
 
