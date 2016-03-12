@@ -25,4 +25,3 @@
 
 - On Windows:
   - *pthread-win32* must be installed:
-   - 
