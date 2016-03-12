@@ -1,3 +1,4 @@
+> If you want to compile the plugin as a VST, you should put the VST SDK in the *ThirdParty/Vst* folder. VST is a trademark of Steinberg Media Technologies GmbH. Please register the SDK via the 3rd party developper license on Steinberg site.
 
  - On Linux:
   - *X11* must be installed:
@@ -22,4 +23,6 @@
  - On Mac:
   - Use the Xcode project.
 
-> If you want to compile the plugin as a VST, you should put the VST SDK in the *ThirdParty/Vst* folder. VST is a trademark of Steinberg Media Technologies GmbH. Please register the SDK via the 3rd party developper license on Steinberg site.
+- On Windows:
+  - *pthread-win32* must be installed:
+   - 
