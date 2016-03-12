@@ -1,5 +1,5 @@
 - Operating Systems :
- - [x] Mac (>= 10.9 - Mavericks)
+ - [x] Mac >= 10.9 (Mavericks) - Universal (32bit & 64bit)
  - [x] Linux (32bit & 64bit)
  - [ ] Windows
 
