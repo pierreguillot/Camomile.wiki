@@ -14,3 +14,5 @@
  - [x] Cycling'74 Max 6 (Mac)
  - [x] OhmStudio (Mac)
  - [x] Ardour (Linux)
+
+Feel free to complete the list and to validate the current one, I can't test all the DAW in all the OS.
