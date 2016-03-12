@@ -24,7 +24,18 @@
   - Use the Xcode project.
 
  - On Windows:  
-  - *pthread-win32* must be installed:
-    - Download the last release of [pthreads-win32](https://www.sourceware.org/pthreads-win32/).
-    - Put the content of the Pre-built folder (with lib and include folders) of the pthreads-win32 library in  *ThirdParty/PthreadWindows*. 
+  - Pure Data uses *pthread-win32*, the library must be compiled to be statically linked.
+  - Download the library from this repository [pthreads-win32](https://github.com/GerHobbelt/pthread-win32).
+  - Use the Visual Studio project to compile the static library. It seems that the function "_tcsncat_s" from <tchar.h> generates an unresolved symbol during the linking. To avoid this, two operation are necessary:
+   - Comment the inclusion of <tchar.h> from implementation.h line 116:
+   ````
+   /* _tcsncat_s() et al: mapping to the correct TCHAR prototypes: */
+   //#include <tchar.h>
+   ````
+   - Change the define from the #if from pthread_win32_attach_detach_np.c line 79:
+   ````
+   #if 1 // defined(__GNUC__) || defined(PTW32_CONFIG_MSVC7)
+   ````
+  - Put the content of the Pre-built folder (with lib and include folders) of the pthreads-win32 library in  *ThirdParty/PthreadWindows*. 
+    
   - Use the Visual Studio project.
