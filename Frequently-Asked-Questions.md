@@ -26,6 +26,10 @@ The plugin sends these messages before each DSP tick of the DAW. So, it depends 
 
 The plugin catches the MIDI events directly when they are sent. So this will be during the messages execution or between two DSP ticks of Pure Data if you use a metro or a delay. Nevertheless, the MIDI events can only be sent back to the DAW only after the DSP tick of the plugin, it depends on the block size of your DAW.
 
+**I receive messages even if the value of a parameter has not changed, why ?**
+
+Because, all the messages are sent even if there is no modification of the parameters and no automation. I can't know if you want or if you don't want to receive these messages. So the best way to avoid unnecessary computations and to limit the reception is to use the change object to filter the messages.
+
 **How can I do to submit issues or requests ?**
 
 I know that most of the users are not programmers but the very best way to do this is on GitHub in the issues section. It helps me to keep track, the questions on facebook can be easily lost.
