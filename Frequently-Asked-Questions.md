@@ -25,3 +25,7 @@ The plugin sends these messages before each DSP tick of the DAW. So, it depends 
 **When does the plugin receives the MIDI events ?**
 
 The plugin catches the MIDI events directly when they are sent. So this will be during the messages execution or between two DSP ticks of Pure Data if you use a metro or a delay. Nevertheless, the MIDI events can only be sent back to the DAW only after the DSP tick of the plugin, it depends on the block size of your DAW.
+
+**How can I do to submit issues or requests ?**
+
+I know that most of the users are not programmers but the very best way to do this is on GitHub in the issues section. It helps me to keep track, the questions on facebook can be easily lost.
