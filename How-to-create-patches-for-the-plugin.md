@@ -24,6 +24,9 @@ The last step to activate the GUI as a parameter is  to define its label. In a D
 
 In a plugin, the parameters are strictly ordanized depending on an index. The first GUI created in Pure Data will be the first parameter in the list of the plugin and the last GUI created will be the last parameter. So, you must always ensure that you created the parameters in the right order. If for any reason, you want to insert a parameter between two other, you must recreate (cut and copy) the GUIs that match with the parameters that should come after in the list. Be careful! The automations and saved states of the parameters in the DAW depend on the indices of the parameters so if you insert a parameter in you list, all the automations will be broken.
 
+
+All the standard midi objects of Pure Data should work in the plugin. You can send MIDI events to the plugin and receive the MIDI events from the plugin. You can also receive informations about the track and the playhead using a receive object with the symbol $0-receive. The first message is a list of 3 elements defined by "playing (symbol), state (float - 0 or 1), time of the playhead in ms (float)". The second message is a list of 6 elements defined by "measure (symbol), beat per minute (float), time signature numerator (float), time signature denominator (float), the position of the play head in pulse per quarter note (note), the position of the last bar in pulse per quarter note (float)".
+
 * Add only a receive symbol to a GUI object if you want to use it as a second interfaces to control a parameter. It can be useful if you want to associate a slider with a numbox for example.   
 ![](https://cloud.githubusercontent.com/assets/1409918/13611063/eb74e08c-e560-11e5-8d34-4df8559bbb8d.png)
 
