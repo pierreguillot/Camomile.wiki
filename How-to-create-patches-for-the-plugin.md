@@ -4,8 +4,6 @@ The audio signal can be sent by the plugin to the patch and the patch can transf
 
 ![simpleinout](https://cloud.githubusercontent.com/assets/1409918/14183094/b0c32d66-f76e-11e5-82a8-c5eecc6f0850.png)
 
-* Use the *adc~* and the *dac~* objects to receive and send the signal from the plugin. The maximum number of inputs and outputs supported is 16 but it should be enough for most of the applications.  
-![](https://cloud.githubusercontent.com/assets/1409918/13610984/91081d12-e560-11e5-8abb-f924367ab6eb.png)    
 
 * Add a label, the first word is the name of the parameter and the second word is the label of the parameter, and a receive symbol to a GUI object to create a parameter. The minimum and maximum values will be used for the range of the parameter.   
 ![](https://cloud.githubusercontent.com/assets/1409918/13611062/eb6348a4-e560-11e5-8c62-b41803183783.png)
