@@ -13,3 +13,7 @@ All the Camomile instances share the same Pure Data mechanism. Each plugin acts 
 **Can I send MIDI events ?**
 
 Yes, with the version 0.0.7.
+
+**What is the order of reception of the messages and MIDI events ?**
+
+The plugin sends first the playhead informations (state, time in seconds, beats per minute, time signature, pulses per quarter note, pulses per quarter note of the last bar) to the $0-layhead symbol. Thereafter, the plugin sends the values to the parameters. Finally, the plugin sends the MIDI events. 
