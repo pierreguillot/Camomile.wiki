@@ -10,11 +10,17 @@ The parameters are the type of data used in a plugin to save the states or to cr
 
 To add a parameter to the plugin, you must first create a GUI like a toggle, a slider, a radio or a numbox in the top-level patch (and only in the top-level patch) that will be used as a link between Pure Data and the DAW. At the loading, the plugin looks for the GUIs in the top-level patch but not all the GUIs are interpreted as parameters. 
 
-![toplevelgui](https://cloud.githubusercontent.com/assets/1409918/14183630/7b480d02-f771-11e5-9070-226514df3f26.png)  
-To activate this option, you first must add a receive symbol to the GUI. The value of the parameter will be sent by the plugin via its receive symbol. You can also use this receive symbol somewhere else if you want to use a GUI as an alias of this parameter or if you want to avoid chord connections (see below for further explanation). To avoid conflicts between several instances of the plugin, you must always use $0 in the receive symbol. This rule is not only valid for parameters but also for all the send and receive symbol of the patches (see the FAQ for further information). 
+![toplevelgui](https://cloud.githubusercontent.com/assets/1409918/14193433/ed86c970-f7a4-11e5-9a04-c751e466029f.png)
 
-* Add a label, the first word is the name of the parameter and the second word is the label of the parameter, and a receive symbol to a GUI object to create a parameter. The minimum and maximum values will be used for the range of the parameter.   
-![](https://cloud.githubusercontent.com/assets/1409918/13611062/eb6348a4-e560-11e5-8c62-b41803183783.png)
+To notify the plugin that the GUI is a parameter, you must add a receive symbol to the GUI. The value of the parameter will be sent by the plugin via its receive symbol. You can also use this receive symbol somewhere else if you want to use a GUI as an alias of this parameter or if you want to avoid chord connections (see below for further explanation). To avoid conflicts between several instances of the plugin, you must always use $0 in the receive symbol. This rule is not only valid for parameters but also for all the send and receive symbol of the patches (see the FAQ for further information). 
+
+![receivesymbol](https://cloud.githubusercontent.com/assets/1409918/14193464/4756a038-f7a5-11e5-9f4f-3a522a5cc349.png)
+
+The last step to activate the GUI as a parameter is  to define its label. In a DAW, the parameters have a name and a label. The name describes the function of a parameter (for example: frequency, depth, etc.) and the label describes the unit of the parameter (for example: Hz, ms, %, etc.). In Pure Data the GUIs have no name, only a label so the plugin splits the GUI label into the parameter name and the parameter label. For example, if you want a parameter “Frequency” with a label “Hz”, you should define the GUI label as “Frequency_Hz” (the spaces are not allowed in Pure Data so the GUI replace it by an underscore). You can’t have two parameters with the same name, this will generate an error in the Camomile console. If you want to use a more complex name than a single word, you must use a hyphen like “Phaser-Frequency_Hz” for example. 
+
+![label](https://cloud.githubusercontent.com/assets/1409918/14193631/c5c68040-f7a6-11e5-9d0b-f80bbd9d995c.png)
+
+In a plugin, the parameters are strictly ordanized depending on an index. The first GUI created in Pure Data will be the first parameter in the list of the plugin and the last GUI created will be the last parameter. So, you must always ensure that you created the parameters in the right order. If for any reason, you want to insert a parameter between two other, you must recreate (cut and copy) the GUIs that match with the parameters that should come after in the list. Be careful! The automations and saved states of the parameters in the DAW depend on the indices of the parameters so if you insert a parameter in you list, all the automations will be broken.
 
 * Add only a receive symbol to a GUI object if you want to use it as a second interfaces to control a parameter. It can be useful if you want to associate a slider with a numbox for example.   
 ![](https://cloud.githubusercontent.com/assets/1409918/13611063/eb74e08c-e560-11e5-8d34-4df8559bbb8d.png)
