@@ -2,6 +2,7 @@ The Camomile plugin is a bridge between a Pure Data patch and the DAW. This conn
 
 The audio signal can be sent by the plugin to the patch and the patch can transform or generate audio signal that will be sent to the plugin. Like for a top-level patch, use the adc~ object to receive audio signal and the dac~ object to send signal. The maximum number of input and output signal is 16.
 
+![](https://cloud.githubusercontent.com/assets/1409918/14182988/2b029d60-f76e-11e5-8b85-fca888dc69d4.png)
 
 * Use the *adc~* and the *dac~* objects to receive and send the signal from the plugin. The maximum number of inputs and outputs supported is 16 but it should be enough for most of the applications.  
 ![](https://cloud.githubusercontent.com/assets/1409918/13610984/91081d12-e560-11e5-8abb-f924367ab6eb.png)    
