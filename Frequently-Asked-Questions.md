@@ -16,4 +16,8 @@ Yes, with the version 0.0.7.
 
 **What is the order of reception of the messages and MIDI events ?**
 
-The plugin sends first the playhead informations (state, time in seconds, beats per minute, time signature, pulses per quarter note, pulses per quarter note of the last bar) to the $0-layhead symbol. Thereafter, the plugin sends the values to the parameters. Finally, the plugin sends the MIDI events. 
+The plugin sends first the playhead informations (state, time in seconds, beats per minute, time signature, pulses per quarter note, pulses per quarter note of the last bar) to the $0-playhead symbol. Thereafter, the plugin sends the values to the parameters. Finally, the plugin sends the MIDI events. 
+
+**Do the patch receive messages and MIDI events at each DSP tick ?**
+
+The plugin sends these messages before each DSP tick of the DAW. So, it depends on the block size of your DAW. The block size in Pure Data is 64 samples for all the top-level patches. If the block size is the same in your DAW, the patch receives the messages at each DSP tick. Otherwise, if the block size of the DAW is different, you can compute how many DSP ticks are necessary to receive the messages by dividing the block size of your DAW by 64.
