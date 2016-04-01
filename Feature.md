@@ -1,4 +1,5 @@
 - [x] Support for multiple plugin instances
+
 - [x] Automatic recognition and creation of GUIs 
  - [ ] bang
  - [x] toggle
@@ -7,6 +8,7 @@
  - [x] comment
  - [x] numbox
  - [ ] canvas 
+
 - [x] Automatic recognition of parameters
  - [x] name
  - [x] label
@@ -15,10 +17,34 @@
  - [x] size
  - [ ] color
  - [ ] font 
+
 - [x] Up to 16 channels
  - [x] VST2
  - [ ] VST3 (limited to 14 channels)
+
 - [x] Up to 64 parameters
+
 - [x] Support for MIDI in and out
+
 - [x] Support for play head position
+
 - [x] Support for BPM
+
+- Operating Systems :
+ - [x] Mac >= 10.9 (Mavericks) - Universal (32bit & 64bit)
+ - [x] Linux (32bit & 64bit)
+ - [x] Windows (32bit & 64bit)
+
+- Tested DAW :
+ - [x] Reaper 32-bit v5.16 (Mac & Windows)
+ - [x] Reaper 64-bit v5.16 (Mac & Windows)
+ - [x] Ableton Live 9.2.3 32-bit (Mac)
+ - [ ] Ableton Live 9 64-bit
+ - [ ] Steinberg Cubase
+ - [ ] Studio One 3
+ - [x] Cycling'74 Max 5 (Mac)
+ - [x] Cycling'74 Max 6 (Mac)
+ - [x] OhmStudio (Mac)
+ - [x] Ardour (Linux)
+
+Feel free to complete the list and to validate the current one, I can't test all the DAW in all the OS.
