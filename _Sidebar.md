@@ -4,7 +4,6 @@
 * [Use the plugin](How to use the plugin)  
 * [Create patches](How to create patches for the plugin)  
 * [FAQ](Frequently Asked Questions)  
-* [Support](Support for OS and DAW)  
 * [Compilation](Compilation)  
 * [Issues](Known Issues)  
 * [Credits](Credits)  
