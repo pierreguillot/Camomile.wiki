@@ -39,14 +39,29 @@ The last step to activate the GUI as a parameter is  to define its label. In a D
 
 ![label](https://cloud.githubusercontent.com/assets/1409918/14193631/c5c68040-f7a6-11e5-9d0b-f80bbd9d995c.png)
 
+The minimum and maximum values of GUIs (numbox and slider) defines the values range of the parameters.
+
 In a plugin, the parameters are strictly organized depending on an index. The first GUI created in Pure Data will be the first parameter in the list of the plugin and the last GUI created will be the last parameter. So, you must always ensure that you created the parameters in the right order. If for any reason, you want to insert a parameter between two other, you must recreate (cut and copy) the GUIs that match with the parameters that should come after in the list. Be careful! The automations and saved states of the parameters in the DAW depend on the indices of the parameters so if you insert a parameter in you list, all the automations will be broken.
 
-#### Creating the plugin interface
+#### Creating the plugin interface   
 
-* Add only a receive symbol to a GUI object if you want to use it as a second interfaces to control a parameter. It can be useful if you want to associate a slider with a numbox for example.   
-![](https://cloud.githubusercontent.com/assets/1409918/13611063/eb74e08c-e560-11e5-8d34-4df8559bbb8d.png)
+As explained before, the plugin considers only the top-level patch. You should use the graph-on-parent option and define its visible area to notify the plugin which part of the patch should be visible.
 
-* Activate the  "Graph-On-Parent" option in your patch as and use the size and the offset to define the visible area of the patch. If you want your GUIs or comments to be visible, you must place them in this area.  
-![](https://cloud.githubusercontent.com/assets/1409918/13611033/c48b69fa-e560-11e5-9ab8-3950adba08f0.png)
+![area](https://cloud.githubusercontent.com/assets/1409918/14203335/b1082602-f7fd-11e5-878c-cb9e61743efe.png)
 
-> You should always ensure that the send and receive symbols are specifics to the patch instance by using *$0*.
+To display a parameter in the plugin interface, you only have to put it in the visible area.
+
+![area2](https://cloud.githubusercontent.com/assets/1409918/14203385/f8986f22-f7fd-11e5-9d5e-e593a4cb000b.png)
+
+You can also use comments to give more informations about the pacth and how to use it. 
+
+![comments](https://cloud.githubusercontent.com/assets/1409918/14203386/f8ab4f16-f7fd-11e5-8a31-72d8db059800.png)
+
+Finally, sometimes you would like to have an GUI that acts as an alias of the real GUI parameter. For example, you use a slider to create a parameter but you also want to use a numbox to control and to display its value. You simply need to create a numbox and to define the same receive symbol as for the slider. In the graphical interface of the plugin, when you'll change the value of numbox by typing or dragging its value, the value of the parameter will automatically changed and will update the display of the other GUI.
+
+![alias](https://cloud.githubusercontent.com/assets/1409918/14203473/73fdd4ea-f7fe-11e5-9168-291862bfb95f.png)
+
+Here another example of what you can do:
+
+![example](https://cloud.githubusercontent.com/assets/1409918/14203507/b944ede0-f7fe-11e5-8861-e42141c2448f.png)
+**For other informations, you can have a look at the FAQ.**
