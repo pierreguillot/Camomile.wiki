@@ -5,5 +5,4 @@
 * [Create patches](How to create patches for the plugin)  
 * [FAQ](Frequently Asked Questions)  
 * [Compilation](Compilation)  
-* [Issues](Known Issues)  
 * [Credits](Credits)  
