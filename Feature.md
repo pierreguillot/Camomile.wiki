@@ -19,6 +19,6 @@
  - [x] VST2
  - [ ] VST3 (limited to 14 channels)
 - [x] Up to 64 parameters
-- [x] Support for MIDI 
-- [ ] Support for play head position
-- [ ] Support for BPM
+- [x] Support for MIDI in and out
+- [x] Support for play head position
+- [x] Support for BPM
