@@ -48,5 +48,6 @@
  - [x] Ardour (Linux)
  - [x] Fruity Loop v12 32-bit (Windows)
  - [x] Reaper 64-bit under Wine (Xubuntu 15.10 64-bit)
+ - [x] Bitwig 1.3.8 (Fedora 21 x86_64)
 
 Feel free to complete the list and to validate the current one, I can't test all the DAW in all the OS.
