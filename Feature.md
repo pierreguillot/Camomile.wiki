@@ -47,5 +47,6 @@
  - [x] OhmStudio (Mac)
  - [x] Ardour (Linux)
  - [x] Fruity Loop v12 32-bit (Windows)
+ - [x] Reaper 64-bit under Wine (Xubuntu 15.10 64-bit)
 
 Feel free to complete the list and to validate the current one, I can't test all the DAW in all the OS.
