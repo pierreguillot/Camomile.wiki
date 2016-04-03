@@ -39,6 +39,7 @@
  - [x] Reaper 32-bit v5.16 (Mac & Windows)
  - [x] Reaper 64-bit v5.16 (Mac & Windows)
  - [x] Ableton Live 9.2.3 32-bit (Mac)
+ - [x] Ableton Live 8.0.4 32-bit (Windows 8)
  - [ ] Ableton Live 9 64-bit
  - [ ] Steinberg Cubase
  - [ ] Studio One 3
