@@ -1,3 +1,15 @@
+First, you need to pull the repository and its submodules:  
+
+    git clone --recursive https://github.com/pierreguillot/Camomile.git  
+    cd Camomile  
+
+or   
+
+    git clone https://github.com/pierreguillot/Camomile.git
+    cd Camomile
+    git submodule update --init --recursive
+
+
 > If you want to compile the plugin as a VST, you should put the VST SDK in the *ThirdParty/Vst* folder. VST is a trademark of Steinberg Media Technologies GmbH. Please register the SDK via the 3rd party developper license on Steinberg site.
 
  - On Linux:
