@@ -1,3 +1,7 @@
+**Should I use the VST, VST3 or Audio Unit ?**   
+
+I highly recommend the use of VST that is supported by the most of DAWs. Furthermore, it seems that VST3 and Audio Unit does not support very well the change of parameters (you won't be able to see the name and the label of the parameters in the interface of the DAW).
+
 **Can I use third-party objects ?**
 
 No, a least not for the moment. This is due to the internal mechanism of plugins. This restriction can be avoid but the necessary modifications make more complex the code. Thus, this feature won't be available before that Camomile has been well tried and tested.
