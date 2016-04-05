@@ -1,6 +1,6 @@
 English:  
 1. Download the [plugin](https://github.com/pierreguillot/Camomile/releases).   
-2. Put the binaries that match to your OS (.vst for MacOS, .dll for Windows or .so for Linux) in the standard plugins folder (the location depends on you OS and your DAW, look at the documentation of your DAW if you don't know where it is).  
+2. Put the binaries that match to your OS (.vst or .component for MacOS, .dll for Windows or .so for Linux) in the standard plugins folder (the location depends on you OS and your DAW, look at the documentation of your DAW if you don't know where it is).  
 3. Open your DAW (re-scan the plugins if needed).  
 4. Load the plugin in a track.   
 5. Click on the camomile flower.   
@@ -10,7 +10,7 @@ English:
 
 Français :  
 1. Téléchargez le [plugin](https://github.com/pierreguillot/Camomile/releases).  
-2. Copiez les fichiers binaires (.vst pour MacOS, .dll pour Windows or .so pour Linux) dans le dossier des plugins (l'emplacement dépend de votre DAW et de votre OS, référez vous à la documentation du DAW pour savoir où il se trouve si vous ne savez pas).  
+2. Copiez les fichiers binaires (.vst ou .component pour MacOS, .dll pour Windows or .so pour Linux) dans le dossier des plugins (l'emplacement dépend de votre DAW et de votre OS, référez vous à la documentation du DAW pour savoir où il se trouve si vous ne savez pas).  
 3. Ouvrez votre DAW (analysez les plugins au besoin).  
 4. Chargez le plugin dans une piste.  
 5. Clickez sur la fleur de camomille.  
@@ -20,7 +20,7 @@ Français :
 
 Español:  
 1. Descargar el [Plugin] (https://github.com/pierreguillot/Camomile/releases).  
-2. Copia los archivos binarios (.vst para MacOS, .dll para Windows o .so para Linux) en el registro de plugins (la ubicación depende de su aplicación de audio y de su sistema operativo, consulte la documentación de la aplicación de audio para averiguar dónde es si no sabes).  
+2. Copia los archivos binarios (.vst o .component para MacOS, .dll para Windows o .so para Linux) en el registro de plugins (la ubicación depende de su aplicación de audio y de su sistema operativo, consulte la documentación de la aplicación de audio para averiguar dónde es si no sabes).  
 3. Abra su aplicación de audio (Analizar los plugins si es necesario).  
 4. Cargar el plug-in en una pista.  
 5. Haga clic en la flor de manzanilla.  
