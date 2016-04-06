@@ -37,3 +37,7 @@ Because, all the messages are sent even if there is no modification of the param
 **How can I do to submit issues or requests ?**
 
 I know that most of the users are not programmers but the very best way to do this is on GitHub in the issues section. It helps me to keep track, the questions on facebook can be easily lost.
+
+**Why the name of the plugin is Camomile ?**  
+
+Because I didn't find a better name to express the fact that Pure Data is embedded in a plugin. Except perhaps Rhododendron but I wanted to keep this one for a library that predicts and realizes the wishes of musicians (I think it is much more adapted).
