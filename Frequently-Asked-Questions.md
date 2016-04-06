@@ -40,4 +40,4 @@ I know that most of the users are not programmers but the very best way to do th
 
 **Why the name of the plugin is Camomile ?**  
 
-Because I didn't find a better name to express the fact that Pure Data is embedded in a plugin. Except perhaps Rhododendron but I wanted to keep this one for a library that predicts and realizes the wishes of musicians (I think it is much more adapted).
+Because I didn't find a better name to express the fact that Pure Data is embedded in a plugin. Except perhaps Rhododendron but I wanted to keep this one for a library that predicts the urge of caffeine of the musicians (I think it is much more adapted).
