@@ -4,7 +4,9 @@
 
 ![](https://cloud.githubusercontent.com/assets/1409918/13610631/ebdacae8-e55e-11e5-903c-fb3ad342adb8.png) 
 
-The plugin is available as VST, VST3 and Audio Unit for Windows, Linux and Mac.  
+The plugin is available as VST, VST3 and Audio Unit for Windows, Linux and Mac.
+Please read carefully the following sections:
+  
 * [Feature](Feature)  
 * [Download](https://github.com/pierreguillot/Camomile/releases)  
 * [Use the plugin](How to use the plugin)  
