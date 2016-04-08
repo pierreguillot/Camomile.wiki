@@ -48,7 +48,7 @@ In fact the loadbang still work but you don't see it because the parameters are 
 
 **The plugin has a really strange way to send the message !** 
 
-Sometimes, users don't understand how Camomile works and think that there is a bug. You must read carefully the section [Create patches](How to create patches for the plugin) ! You can also have a look on this issue [Parameter controls in visible area do not work when patched](#22).
+Sometimes, users don't understand how Camomile works and think that there is a bug. You must read carefully the section [Create patches](How to create patches for the plugin) ! You can also have a look on this issue [Parameter controls in visible area do not work when patched](https://github.com/pierreguillot/Camomile/issues/22).
 
 **How can I do to submit issues or requests ?**
 
