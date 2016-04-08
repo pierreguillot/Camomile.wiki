@@ -38,13 +38,17 @@ Because, all the messages are sent even if there is no modification of the param
 
 You sometimes need to resend the value several time with a numbox due to a wrong synchronization between the GUI and the parameters. This is a bug that should be fixed in the version 0.0.8. 
 
-**Sometimes the GUIs reset to a wrong value when clicking on it**
+**Sometimes the GUIs reset to a wrong value when clicking on it !**
 
 When you click on a GUI that is an alias of a parameter, sometimes the displayed value suddenly changes. This is because the minimum and maximum values of the parameter and the alias are different. For example, camo.flanger~ in the version 0.0.7 has this bug for the parameters "feedback" and "spread". The maximum value of the sliders is 100 but the maximum values of the numboxes is 10. So when the parameter value is 50 (1/2 of 100) and you click on the numbox, the value suddenly changes to 5 (1/2 of 10). You just need to set the same maximum and minimum value for the parameters and the aliases, that's logic.
 
 **The loadbang worked the first time that I opened the patch but it no longer works, why ?**
 
 In fact the loadbang still work but you don't see it because the parameters are initialized by the DAW just after. When you saved your session in your DAW, you also saved the states of the parameters (like for any other plugin). So when you reopen your session, the plugin loads the patch, calls the loadbang but receives the informations to initialize the parameters to the last saved state. Perhaps later I will put a default preset that resends the loadbang, you can create an issue to notify me that you really need it.
+
+**The plugin has a really strange way to send the message !** 
+
+Sometimes, users don't understand how Camomile works and think that there is a bug. You must read carefully the section [Create patches](How to create patches for the plugin) ! You can also have a look on this issue [Parameter controls in visible area do not work when patched](#22).
 
 **How can I do to submit issues or requests ?**
 
