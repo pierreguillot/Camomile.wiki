@@ -34,6 +34,14 @@ The plugin catches the MIDI events directly when they are sent. So this will be 
 
 Because, all the messages are sent even if there is no modification of the parameters and no automation. I can't know if you want or if you don't want to receive these messages. So the best way to avoid unnecessary computations and to limit the reception is to use the change object to filter the messages.
 
+**The numboxes don't change the values !**
+
+You sometimes need to resend the value several time with a numbox due to a wrong synchronization between the GUI and the parameters. This is a bug that should be fixed in the version 0.0.8. 
+
+**Sometimes the GUIs reset to a wrong value when clicking on it**
+
+When you click on a GUI that is an alias of a parameter, sometimes the displayed value suddenly changes. This is because the minimum and maximum values of the parameter and the alias are different. For example, camo.flanger~ in the version 0.0.7 has this bug for the parameters "feedback" and "spread". The maximum value of the sliders is 100 but the maximum values of the numboxes is 10. So when the parameter value is 50 (1/2 of 100) and you click on the numbox, the value suddenly changes to 5 (1/2 of 10). You just need to set the same maximum and minimum value for the parameters and the aliases, that's logic.
+
 **How can I do to submit issues or requests ?**
 
 I know that most of the users are not programmers but the very best way to do this is on GitHub in the issues section. It helps me to keep track, the questions on facebook can be easily lost.
