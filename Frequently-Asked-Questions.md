@@ -44,11 +44,11 @@ When you click on a GUI that is an alias of a parameter, sometimes the displayed
 
 **The loadbang worked the first time that I opened the patch but it no longer works, why ?**
 
-In fact the loadbang still work but you don't see it because the parameters are initialized by the DAW just after. When you saved your session in your DAW, you also saved the states of the parameters (like for any other plugin). So when you reopen your session, the plugin loads the patch, calls the loadbang but receives the informations to initialize the parameters to the last saved state. Perhaps later I will put a default preset that resends the loadbang, you can create an issue to notify me that you really need it.
+In fact the loadbang still work but you don't see it because the parameters are initialized by the DAW just after. When you saved your session in your DAW, you also saved the states of the parameters (like for any other plugin). So when you reopen your session, the plugin loads the patch, calls the loadbang but receives the informations to initialize the parameters to the last saved state. Furthermore, the 0.0.7 version didn't initalized the parameters with the right values, the problem is solved for the next release. Perhaps later I will put a default preset that resends the loadbang, you can create an issue to notify me that you really need it.
 
 **The plugin has a really strange way to send the message !** 
 
-Sometimes, users don't understand how Camomile works and think that there is a bug. You must read carefully the section [Create patches](How to create patches for the plugin) ! You can also have a look on this issue [Parameter controls in visible area do not work when patched](https://github.com/pierreguillot/Camomile/issues/22). If after reading, you still think that despite its great wisdom, the almighty developer did a mistake, you are welcome to send an issue. But be aware ! If the developer genius realize that you didn't read the informations, you will be condemned to listen to the [Rugrats theme](https://www.youtube.com/watch?v=2qL9FLBQEqQ) until eternity ! So if you want to preserve your childhood, please take 5 minutes to read.
+Sometimes, users don't understand how Camomile works and think that there is a bug. You must read carefully the section [Create patches](How to create patches for the plugin) ! You can also have a look on this issue [Parameter controls in visible area do not work when patched](https://github.com/pierreguillot/Camomile/issues/22).
 
 **How can I do to submit issues or requests ?**
 
