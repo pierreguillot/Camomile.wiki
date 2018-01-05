@@ -8,19 +8,19 @@ The distribution contains a set of folders that can be used to generate plugins.
 ![tutorial 1 2](https://user-images.githubusercontent.com/1409918/34620221-ff159134-f244-11e7-8d65-118b9215a5d2.png)
 3. Open the *txt* file that has the same name as the plugin and find the line that starts with *type*.
 ![tutorial 1 3](https://user-images.githubusercontent.com/1409918/34620954-8f0b7810-f247-11e7-8ff8-a6095dcc058f.png)
-4. If the value is *effect*, copy the CamomileFx plugin that you want to create (*dll*, *vst*, *vst3*, *component*), otherwise if the value is *instrument* copy the Camomile plugin of your choice. 
+4. If the value is *effect*, copy the CamomileFx plugin that you want to create (*.dll*, *.lib*, *.vst*, *.vst3*, or *.component*), otherwise if the value is *instrument* copy the Camomile plugin of your choice. 
 ![tutorial 1 4](https://user-images.githubusercontent.com/1409918/34620898-57080910-f247-11e7-9ae0-9c3f1084ac12.png)
 5. Rename the Camomile plugin with the name of the plugin folder.
+![tutorial 1 5](https://user-images.githubusercontent.com/1409918/34621097-17cedfd4-f248-11e7-9781-6206e4aea9ac.png)
+6. Link the new plugin with the plugin folder. The approach is slightly different depending on the operating system (Windows, MacOS and Linux) and the type (Audio Unit or VST).
 
-### Windows 
+   - Windows & Linux
+
+     Copy the plugin (*.dll*, *vst3* or *.lib*) in the plugin folder. Then put this folder in the plugin folder of your DAW.
+![tutorial 1 6](https://user-images.githubusercontent.com/1409918/34621433-6c2f89a6-f249-11e7-9b84-30a7300718cd.png)
+
+   - MacOS
 
 ###### **Important**: On Windows, the file **libpd.dll** offered by the distribution must be installed. If you use the 32bits plugins on Windows 32bits or the 64bits plugins on Windows 64bits, the  file **libpd.dll** must be installed in the folder **C:\Windows\System32**. If you use the 32bits plugins on Windows 64bits (if your digital audio workstation is 32bits), the  file **libpd.dll** must be installed in the folder **C:\Windows\SysWOW64**.
 
 
-
-
-
-
-### MacOS
-
-The generation of the plugins is slightly different depending on the operating system (Windows, MacOS and Linux) and the type (Audio Unit or VST).
