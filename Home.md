@@ -17,4 +17,4 @@ Please read carefully the following sections:
 * [Credits](Credits)  
 ---
 ### Instruction v0.1.0
-* [Generate a plugin]
+* [Generate a plugin](Generate-a-plugin)
