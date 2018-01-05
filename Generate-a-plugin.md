@@ -14,13 +14,10 @@ The distribution contains a set of folders that can be used to generate plugins.
 ![tutorial 1 5](https://user-images.githubusercontent.com/1409918/34621097-17cedfd4-f248-11e7-9781-6206e4aea9ac.png)
 6. Link the new plugin with the plugin folder. The approach is slightly different depending on the operating system (Windows, MacOS and Linux) and the type (Audio Unit or VST).
 
-   - Windows & Linux
-
+   - Windows & Linux   
      Copy the plugin (*.dll*, *vst3* or *.lib*) in the plugin folder. Then put this folder in the plugin folder of your DAW.
-
    ![tutorial 1 6](https://user-images.githubusercontent.com/1409918/34621433-6c2f89a6-f249-11e7-9b84-30a7300718cd.png)
-
-###### **Important**: On Windows, the file **libpd.dll** offered by the distribution must be installed. If you use the 32bits plugins on Windows 32bits or the 64bits plugins on Windows 64bits, the  file **libpd.dll** must be installed in the folder **C:\Windows\System32**. If you use the 32bits plugins on Windows 64bits (if your digital audio workstation is 32bits), the  file **libpd.dll** must be installed in the folder **C:\Windows\SysWOW64**.
+   ###### **Important**: On Windows, the file **libpd.dll** offered by the distribution must be installed. If you use the 32bits plugins on Windows 32bits or the 64bits plugins on Windows 64bits, the  file **libpd.dll** must be installed in the folder **C:\Windows\System32**. If you use the 32bits plugins on Windows 64bits (if your digital audio workstation is 32bits), the  file **libpd.dll** must be installed in the folder **C:\Windows\SysWOW64**.
 
    - MacOS
 
