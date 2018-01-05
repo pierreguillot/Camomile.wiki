@@ -15,3 +15,6 @@ Please read carefully the following sections:
 * [FAQ](Frequently-Asked-Questions)  
 * [Compilation](Compilation)  
 * [Credits](Credits)  
+---
+### Instruction v0.1.0
+* [Generate a plugin]
