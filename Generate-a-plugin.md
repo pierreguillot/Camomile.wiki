@@ -1,8 +1,14 @@
 The Camomile plugins are a set of meta plugins. It means that the plugins of the distribution can't directly loaded in a digital audio workstation but must be used to generate new plugins associated with Pure Data patches that will be loadable in the digital audio workstations.
 
-The Examples folder from the distribution contains a set of folders that can be used to generate example plugins (Bulgroz, Castafiore, GuyMoquet, MiniMock, etc.). This tutorial presents how to generate one of these plugins but the approach will be the same for all the other examples and the plugins that you'll create. 
+The distribution contains a set of folders that can be used to generate plugins. This tutorial presents how to generate these examples but the approach will be the same for the plugins that you'll create. 
 
-The generation of the plugins is slightly different depending on the operating system (Windows, MacOS and Linux) and the type (Audio Unit or VST).
+1. Open the *Examples* folder in the distribution. Each folder owns the patches and the informations of a plugin.
+![tutorial 1 1](https://user-images.githubusercontent.com/1409918/34619848-d9a3926c-f243-11e7-8412-8a01e9fb2e8c.png)
+2. Choose and the folder of the plugin that you want to generate.
+![tutorial 1 2](https://user-images.githubusercontent.com/1409918/34620221-ff159134-f244-11e7-8d65-118b9215a5d2.png)
+3. Open the *txt* file that has the same name
+3. Find the line that starts with *type*
+   - If the value is *effect*
 
 ### Windows 
 
@@ -11,5 +17,8 @@ The generation of the plugins is slightly different depending on the operating s
 
 
 
+
+
 ### MacOS
 
+The generation of the plugins is slightly different depending on the operating system (Windows, MacOS and Linux) and the type (Audio Unit or VST).
