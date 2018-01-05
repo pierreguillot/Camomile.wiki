@@ -8,7 +8,7 @@ The distribution contains a set of folders that can be used to generate plugins.
 ![tutorial 1 2](https://user-images.githubusercontent.com/1409918/34620221-ff159134-f244-11e7-8d65-118b9215a5d2.png)
 3. Open the *txt* file that has the same name as the plugin and find the line that starts with *type*.
 ![tutorial 1 3](https://user-images.githubusercontent.com/1409918/34620954-8f0b7810-f247-11e7-8ff8-a6095dcc058f.png)
-4. If the value is *effect*, copy the *CamomileFx* plugin that you want to create (*.dll*, *.lib*, *.vst*, *.vst3*, or *.component*), otherwise if the value is *instrument* copy the *Camomile* plugin of your choice. 
+4. If the type is *effect*, copy the *CamomileFx* plugin that you want to create (*.dll*, *.lib*, *.vst*, *.vst3*, or *.component*), otherwise if the type is *instrument* copy the *Camomile* plugin of your choice. 
 ![tutorial 1 4](https://user-images.githubusercontent.com/1409918/34620898-57080910-f247-11e7-9ae0-9c3f1084ac12.png)
 5. Rename the Camomile plugin with the name of the plugin folder.
 ![tutorial 1 5](https://user-images.githubusercontent.com/1409918/34621097-17cedfd4-f248-11e7-9781-6206e4aea9ac.png)
