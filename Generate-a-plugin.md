@@ -17,10 +17,7 @@ The distribution contains a set of folders that can be used to generate plugins.
    - Windows & Linux   
 
      Copy the plugin (*.dll*, *.vst3* or *.lib*) in the plugin folder.
-   ![tutorial 1 6](https://user-images.githubusercontent.com/1409918/34621433-6c2f89a6-f249-11e7-9b84-30a7300718cd.png)   
-
-     The plugin is ready and can be installed in the plugin path of your DAW.
-     ###### **Important**: On Windows, the file **libpd.dll** offered by the distribution must be installed. If you use the 32bits plugins on Windows 32bits or the 64bits plugins on Windows 64bits, the  file **libpd.dll** must be installed in the folder **C:\Windows\System32**. If you use the 32bits plugins on Windows 64bits (if your digital audio workstation is 32bits), the  file **libpd.dll** must be installed in the folder **C:\Windows\SysWOW64**.
+   ![tutorial 1 6](https://user-images.githubusercontent.com/1409918/34621433-6c2f89a6-f249-11e7-9b84-30a7300718cd.png)
 
    - MacOS
 
@@ -30,7 +27,8 @@ The distribution contains a set of folders that can be used to generate plugins.
      Copy the content of the plugin folder in the *Resources* folder of the plugin package.
      ![tutorial 1 8](https://user-images.githubusercontent.com/1409918/34639533-e27099a0-f2e1-11e7-926c-15c548c84864.png)
 
-     The plugin is ready and can be installed in the plugin path of your DAW.
+The plugin is ready and can be installed in the plugin path of your DAW. 
+###### **Important**: On Windows, the file **libpd.dll** offered by the distribution must be installed. If you use the 32bits plugins on Windows 32bits or the 64bits plugins on Windows 64bits, the  file **libpd.dll** must be installed in the folder **C:\Windows\System32**. If you use the 32bits plugins on Windows 64bits (if your digital audio workstation is 32bits), the  file **libpd.dll** must be installed in the folder **C:\Windows\SysWOW64**.
 
 
 
