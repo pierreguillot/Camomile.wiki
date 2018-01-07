@@ -12,7 +12,7 @@ The distribution contains a set of folders that can be used to generate plugins.
 ![tutorial 1 4](https://user-images.githubusercontent.com/1409918/34620898-57080910-f247-11e7-9ae0-9c3f1084ac12.png)
 5. Rename the Camomile plugin with the name of the plugin folder.
 ![tutorial 1 5](https://user-images.githubusercontent.com/1409918/34621097-17cedfd4-f248-11e7-9781-6206e4aea9ac.png)
-6. Integrate the patches and the patches to the new plugin. The approach is slightly different depending on the operating system (Windows, MacOS and Linux) and the type (Audio Unit or VST).
+6. Integrate the patches and the dependencies to the new plugin. The approach is slightly different depending on the operating system (Windows, MacOS and Linux) and the type (Audio Unit or VST).
 
    - Windows & Linux   
 
