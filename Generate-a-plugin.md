@@ -1,5 +1,7 @@
 The Camomile plugins are a set of meta plugins. It means that the plugins of the distribution can't be directly loaded in a digital audio workstation but must be used to generate new plugins associated with Pure Data patches that will be loadable in the digital audio workstations.
 
+![presentation1](https://user-images.githubusercontent.com/1409918/34649620-34b5fbc0-f3b3-11e7-93dd-3ea3bd93188e.png)
+
 The distribution contains a set of folders that can be used to generate plugins. This tutorial presents how to generate these examples but the approach will be the same for the plugins that you'll create. 
 
 1. Open the *Examples* folder in the distribution. Each folder owns the patches and the informations of a plugin.
