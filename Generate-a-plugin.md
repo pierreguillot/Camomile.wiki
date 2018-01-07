@@ -12,7 +12,7 @@ The distribution contains a set of folders that can be used to generate plugins.
 ![tutorial 1 4](https://user-images.githubusercontent.com/1409918/34620898-57080910-f247-11e7-9ae0-9c3f1084ac12.png)
 5. Rename the Camomile plugin with the name of the plugin folder.
 ![tutorial 1 5](https://user-images.githubusercontent.com/1409918/34621097-17cedfd4-f248-11e7-9781-6206e4aea9ac.png)
-6. Link the new plugin with the plugin folder. The approach is slightly different depending on the operating system (Windows, MacOS and Linux) and the type (Audio Unit or VST).
+6. Integrate the patches and the patches to the new plugin. The approach is slightly different depending on the operating system (Windows, MacOS and Linux) and the type (Audio Unit or VST).
 
    - Windows & Linux   
 
@@ -27,7 +27,10 @@ The distribution contains a set of folders that can be used to generate plugins.
      Copy the content of the plugin folder in the *Resources* folder of the plugin package.
      ![tutorial 1 8](https://user-images.githubusercontent.com/1409918/34639533-e27099a0-f2e1-11e7-926c-15c548c84864.png)
 
-7. The plugin is ready and can be installed in the plugin path of the digital audio workstations. 
+     Specific to Audio Unit plugins (*.component*), the *subtype* value of the *Info.plist* must be changed to the *code* value defined defined in the text file of the plugin folder. This value is a four characters string with at least one upper case character.
+     !![tutorial 1 9](https://user-images.githubusercontent.com/1409918/34649088-fb66c0d0-f3a7-11e7-9364-f04f6adf2566.png)
+
+The plugin is ready and can be installed in the plugin path of the digital audio workstations. 
 
 ###### **Important**: On Windows, the file **libpd.dll** offered by the distribution must be installed. If you use the 32bits plugins on Windows 32bits or the 64bits plugins on Windows 64bits, the  file **libpd.dll** must be installed in the folder **C:\Windows\System32**. If you use the 32bits plugins on Windows 64bits (if your digital audio workstation is 32bits), the  file **libpd.dll** must be installed in the folder **C:\Windows\SysWOW64**.
 
