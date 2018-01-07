@@ -8,10 +8,10 @@ Please read carefully the following sections:
 ---
 ### Instructions v0.1.0
 * [Download](https://github.com/pierreguillot/Camomile/releases) 
-* [Generate a plugin](Generate-a-plugin)
-* Use a plugin 
-* Create a plugin  
-* [Compilation](Compilation) 
+* [Generate](Generate)
+* [Install](Install)
+* [Create](Install)
+* [Compile](Compile)
 * [Demos](https://vimeo.com/album/4639971)
 * [Credits](Credits)
 ---
