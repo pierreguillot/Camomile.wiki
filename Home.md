@@ -1,18 +1,17 @@
 # ![](https://cloud.githubusercontent.com/assets/1409918/13611206/9433a744-e561-11e5-8b30-7def4dd19cdd.png) Camomile
 
-**Camomile is a dynamic plugin made with [Juce](http://www.juce.com) that allows to load and control [Pure Data](http://msp.ucsd.edu/software.html) patches inside a digital audio workstation.**
+**Camomile is a set of dynamic plugins with [Pure Data](http://msp.ucsd.edu/software.html) embedded. The plugins offer to load and to control patches inside a digital audio workstation. The plugins are available as VST, VST3 and Audio Unit for Windows, Linux and Mac.**
 
-The plugin is available as VST, VST3 and Audio Unit for Windows, Linux and Mac.
 Please read carefully the following sections:
 
 ---
 ### Instructions v0.1.0
-* [Download](https://github.com/pierreguillot/Camomile/releases) - Download Camomile
-* [Generate](Generate) - How to generate plugins with Camomile
-* [Install](Install) - How to install plugins
-* [Create](Create) - How to create new plugins for Camomile
-* [Compile](Compile) - How to create Camomile
-* [Demos](https://vimeo.com/album/4639971) - A set of video demonstration and tutorials
+* [Download](https://github.com/pierreguillot/Camomile/releases)
+* [How to generate plugins with Camomile](Generate) - 
+* [How to install plugins](Install)
+* [How to create new plugins for Camomile](Create)
+* [How to create Camomile](Compile)
+* [Video demonstrations and tutorials](https://vimeo.com/album/4639971)
 * [Credits](Credits)
 ---
 ### Instructions v0.0.7
