@@ -4,7 +4,7 @@ The distribution contains a set of folders that can be used to generate plugins.
 
 1. Open the *Examples* folder in the distribution. Each folder owns the patches and the informations of a plugin.
 ![tutorial 1 1](https://user-images.githubusercontent.com/1409918/34619848-d9a3926c-f243-11e7-8412-8a01e9fb2e8c.png)
-2. Choose and the folder of the plugin that you want to generate.
+2. Choose the folder of the plugin that you want to generate.
 ![tutorial 1 2](https://user-images.githubusercontent.com/1409918/34620221-ff159134-f244-11e7-8d65-118b9215a5d2.png)
 3. Open the *txt* file that has the same name as the plugin and find the line that starts with *type*.
 ![tutorial 1 3](https://user-images.githubusercontent.com/1409918/34620954-8f0b7810-f247-11e7-8ff8-a6095dcc058f.png)
