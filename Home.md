@@ -7,6 +7,7 @@ Please read carefully the following sections:
 
 ---
 ### Instructions v0.1.0
+* [Download](https://github.com/pierreguillot/Camomile/releases) 
 * [Generate a plugin](Generate-a-plugin)
 * Use a plugin 
 * Create a plugin  
