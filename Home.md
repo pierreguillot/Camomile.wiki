@@ -16,7 +16,7 @@ Please read carefully the following sections:
 ---
 ### Instructions v0.0.7
 
-* [Feature](Feature)  
+* [Feature](Feature---v0.0.7)  
 * [Demo](https://vimeo.com/album/4639971)
 * [Download](https://github.com/pierreguillot/Camomile/releases)  
 * [Use the plugin](How-to-use-the-plugin)  
