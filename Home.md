@@ -11,8 +11,9 @@ Please read carefully the following sections:
 * [Generate a plugin](Generate-a-plugin)
 * Use a plugin 
 * Create a plugin  
-* [Demo](https://vimeo.com/album/4639971)
-* [Credits](Credits) 
+* [Compilation](Compilation) 
+* [Demos](https://vimeo.com/album/4639971)
+* [Credits](Credits)
 ---
 ### Instructions v0.0.7
 
