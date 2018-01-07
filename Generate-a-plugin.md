@@ -32,7 +32,7 @@ The distribution contains a set of folders that can be used to generate plugins.
 
 The plugin is ready to be used within a digital audio workstation. Like for any plugin, the last step is to install the plugin in your operating system's default audio plugins' location or in the audio plugins' location specific to the digital audio workstation. On MacOS, you have to copy the plugin's package (*.vst*, *.vst3* or *.component*). On Windows or Linux, you have to copy the plugin folder that now contains the plugin itself (*.dll*, *.vst3* or *.lib*), the patches, the text file, etc.  
 
-   ![tutorial 1 10](https://user-images.githubusercontent.com/1409918/34649328-3de93794-f3ad-11e7-9415-a647cf9254bc.png)
+      ![tutorial 1 10](https://user-images.githubusercontent.com/1409918/34649328-3de93794-f3ad-11e7-9415-a647cf9254bc.png)
 
 ###### **Important**: On Windows, the file **libpd.dll** offered by the distribution must be installed. If you use the 32bits plugins on Windows 32bits or the 64bits plugins on Windows 64bits, the  file **libpd.dll** must be installed in the folder **C:\Windows\System32**. If you use the 32bits plugins on Windows 64bits (if your digital audio workstation is 32bits), the  file **libpd.dll** must be installed in the folder **C:\Windows\SysWOW64**.
 
