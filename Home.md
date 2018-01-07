@@ -22,5 +22,5 @@ Please read carefully the following sections:
 * [Use the plugin](How-to-use-the-plugin)  
 * [Create patches](How-to-create-patches-for-the-plugin)  
 * [FAQ](Frequently-Asked-Questions)  
-* [Compilation](Compilation)  
+* [Compilation](Compilation-v0.0.7)  
 * [Credits](Credits)  
