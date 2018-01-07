@@ -7,12 +7,12 @@ Please read carefully the following sections:
 
 ---
 ### Instructions v0.1.0
-* [Download](https://github.com/pierreguillot/Camomile/releases) 
-* [Generate](Generate)
-* [Install](Install)
-* [Create](Install)
-* [Compile](Compile)
-* [Demos](https://vimeo.com/album/4639971)
+* [Download](https://github.com/pierreguillot/Camomile/releases) - Download Camomile
+* [Generate](Generate) - How to generate plugins with Camomile
+* [Install](Install) - How to install plugins
+* [Create](Create) - How to create new plugins for Camomile
+* [Compile](Compile) - How to create Camomile
+* [Demos](https://vimeo.com/album/4639971) - A set of video demonstration and tutorials
 * [Credits](Credits)
 ---
 ### Instructions v0.0.7
