@@ -18,11 +18,11 @@ Camomile is a set of dynamic plugins with [Pure Data](http://msp.ucsd.edu/softwa
 
 ### Instructions v0.0.7
 
-* [Feature](Feature---v0.0.7)  
-* [Demo](https://vimeo.com/album/4639971)
-* [Download](https://github.com/pierreguillot/Camomile/releases)  
-* [Use the plugin](How-to-use-the-plugin)  
-* [Create patches](How-to-create-patches-for-the-plugin)  
-* [FAQ](Frequently-Asked-Questions)  
-* [Compilation](Compilation-v0.0.7)  
-* [Credits](Credits)  
+[Feature](Feature---v0.0.7)  
+[Demo](https://vimeo.com/album/4639971)
+[Download](https://github.com/pierreguillot/Camomile/releases)  
+[Use the plugin](How-to-use-the-plugin)  
+[Create patches](How-to-create-patches-for-the-plugin)  
+[FAQ](Frequently-Asked-Questions)  
+[Compilation](Compilation-v0.0.7)  
+[Credits](Credits)  
