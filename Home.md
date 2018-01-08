@@ -1,9 +1,6 @@
-# ![](https://cloud.githubusercontent.com/assets/1409918/13611206/9433a744-e561-11e5-8b30-7def4dd19cdd.png) Camomile 
+# ![](https://cloud.githubusercontent.com/assets/1409918/13611206/9433a744-e561-11e5-8b30-7def4dd19cdd.png)
 
 Camomile is a set of dynamic plugins with [Pure Data](http://msp.ucsd.edu/software.html) embedded. The plugins offer to load and to control patches inside a digital audio workstation. The plugins are available as VST, VST3 and Audio Unit for Windows, Linux and Mac.
-
-
-![](https://user-images.githubusercontent.com/1409918/33525056-df370e88-d827-11e7-9a29-db05d3fc61c0.png)
 
 
 ### Instructions (v0.1.0)   
@@ -15,6 +12,8 @@ Camomile is a set of dynamic plugins with [Pure Data](http://msp.ucsd.edu/softwa
 [How to compile the plugins](https://github.com/pierreguillot/Camomile/wiki/How-to-compile-the-plugins)   
 [Video demonstrations and tutorials](https://vimeo.com/album/4639971)   
 [Credits](https://github.com/pierreguillot/Camomile/wiki/Credits)   
+
+![](https://user-images.githubusercontent.com/1409918/33525056-df370e88-d827-11e7-9a29-db05d3fc61c0.png)
 
 ### Older versions
 
