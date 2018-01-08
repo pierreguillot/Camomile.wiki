@@ -1,6 +1,6 @@
 [Camomile](Home)  
 
-- [Download](https://github.com/pierreguillot/Camomile/releases)   
+- [Download the plugins](https://github.com/pierreguillot/Camomile/wiki/Download-the-plugins)   
 - [How to generate plugins](https://github.com/pierreguillot/Camomile/wiki/How-to-generate-plugins)   
 - [How to install plugins](https://github.com/pierreguillot/Camomile/wiki/How-to-install-plugins)   
 - [How to create new plugins](https://github.com/pierreguillot/Camomile/wiki/How-to-create-new-plugins)   
