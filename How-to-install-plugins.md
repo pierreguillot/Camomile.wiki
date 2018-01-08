@@ -1,6 +1,6 @@
 Like for any plugin, before using plugins the last step is to install them in the audio plugins' location specific to the digital audio workstation (please refer to the digital audio workstation documentation) or to the operating system's default audio plugins' location.
 
-
+---
 #### MacOS
 
 Copy the VST (*.vst*), VST3 (*.vst3*) or Audio Unit (*.component*) packages to their respectives locations ([Default VST & VST3 location](https://helpcenter.steinberg.de/hc/fr/articles/115000171310-VST-plug-in-locations-on-Mac-OS-X-and-macOS) and [Default Audio Unit location](https://support.apple.com/en-us/HT201532)).
@@ -21,6 +21,10 @@ Copy the plugin folder that now contains the VST (*.dll*) and/or VST3 (*.vst3*) 
 
 ![tutorial 1 13](https://user-images.githubusercontent.com/1409918/34666758-2b434c38-f466-11e7-8d0e-cc250f48e7bd.png)
 
+---
 
-The plugin should be appear in the digital audio workstation and be loadable.
-   ![tutorial 1 10](https://user-images.githubusercontent.com/1409918/34649328-3de93794-f3ad-11e7-9415-a647cf9254bc.png)
+The plugin is now installed and ready to use. The plugin should be visible in the plugins' list of the digital audio workstation. If not, please ensure that you followed the previous steps to [generate](https://github.com/pierreguillot/Camomile/wiki/How-to-generate-plugins) and to [install](https://github.com/pierreguillot/Camomile/wiki/How-to-install-plugins) the plugin. If the problem persist, look for it in [pre-existing issues](https://github.com/pierreguillot/Camomile/issues) perhaps a solution has already been found. Otherwise, feel free to open a [new issue](https://github.com/pierreguillot/Camomile/issues/new).
+
+![tutorial 1 10](https://user-images.githubusercontent.com/1409918/34649328-3de93794-f3ad-11e7-9415-a647cf9254bc.png)
+
+Once loaded, the graphical user interface of the plugin should be visible.
