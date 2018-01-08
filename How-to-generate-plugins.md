@@ -2,6 +2,7 @@ The Camomile plugins are a set of meta plugins. It means that the plugins of the
 
 ![presentation1](https://user-images.githubusercontent.com/1409918/34649620-34b5fbc0-f3b3-11e7-93dd-3ea3bd93188e.png)
 
+---
 The distribution contains a set of folders that can be used to generate plugins. This tutorial presents how to generate these examples but the approach will be the same for the plugins that you'll create. 
 
 1. Open the *Examples* folder in the distribution. Each folder owns the patches and the informations of a plugin.
@@ -32,6 +33,7 @@ The distribution contains a set of folders that can be used to generate plugins.
      Specific to Audio Unit plugins (*.component*), the *subtype* value of the *Info.plist* must be changed to the *code* value defined defined in the text file of the plugin folder (see 3rd step). This value is a four characters string with at least one upper case character.
      ![tutorial 1 9](https://user-images.githubusercontent.com/1409918/34649088-fb66c0d0-f3a7-11e7-9364-f04f6adf2566.png)
 
+---
 The plugin is ready to be used within a digital audio workstation. Please read the following section if you need help to install the plugin: [How to install plugins](https://github.com/pierreguillot/Camomile/wiki/How-to-install-plugins).
 
 
