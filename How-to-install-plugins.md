@@ -27,6 +27,12 @@ The plugin is now installed and ready to use. The plugin should be visible in th
 
 ![tutorial 1 10](https://user-images.githubusercontent.com/1409918/34649328-3de93794-f3ad-11e7-9415-a647cf9254bc.png)
 
-Once loaded, the graphical user interface of the plugin should be visible with a flower button at the top-left corner. If the rest of the graphical user interface only displays the message "Plugin Not Valid", it means configuration text file of the plugin has been not found. Most likely, an error has been made while generating the plugin. Click on the flower and select the console to display further information (like the path where the configuration text file is expected). Here again, ensure that you followed the previous steps to generate and to install the plugin, check foe the pre-existing issue and create a new one if there is no solution.
+Once loaded, the graphical user interface of the plugin should be visible with a flower button at the top-left corner. If the rest of the graphical user interface only displays the message *Plugin Not Valid*, it means configuration text file of the plugin has been not found. Most likely, an error has been made while generating the plugin. Click on the flower and select the console to display further information (the path where the configuration text file is expected). Here again, ensure that you followed the previous steps to [generate](https://github.com/pierreguillot/Camomile/wiki/How-to-generate-plugins) and to [install](https://github.com/pierreguillot/Camomile/wiki/How-to-install-plugins) the plugin, check for the [pre-existing issues](https://github.com/pierreguillot/Camomile/issues) and feel to create a [new one](https://github.com/pierreguillot/Camomile/issues/new) if you still need help.
 
 ![tutorial 1 14](https://user-images.githubusercontent.com/1409918/34668597-68178da6-f46e-11e7-9d74-de6b945acd91.png)
+
+Even if the plugin is well loaded and functional, it is wise to check errors in the console. The plugin notifies if the type defined in the configuration text file is different from the type of the plugin. Other errors can also have been done by the patch creator, in this case you should contact him. At last, if the rest of the graphical user interface only displays the message "No Graph On Parent Available", it means that the user graphical interface has not been defined in the patch but plugin should still be functional, the audio engine should work properly and you should have access to the available parameters and presets.
+
+---
+
+Now that you know how to create and install plugins, you should want to create your own one. Please read the following section: [How to create new plugins](https://github.com/pierreguillot/Camomile/wiki/How-to-create-new-plugins).
