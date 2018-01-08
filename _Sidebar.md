@@ -7,4 +7,5 @@
 - [How to compile the plugins](https://github.com/pierreguillot/Camomile/wiki/How-to-compile-the-plugins)   
 - [Video demonstrations and tutorials](https://vimeo.com/album/4639971)   
 - [Credits](https://github.com/pierreguillot/Camomile/wiki/Credits)   
+- [License](https://github.com/pierreguillot/Camomile/wiki/License) 
 - [Older versions](https://github.com/pierreguillot/Camomile/wiki/Older-versions)   
