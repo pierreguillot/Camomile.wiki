@@ -7,7 +7,7 @@ Camomile is a set of plugins with [Pure Data](http://msp.ucsd.edu/software.html)
 [How to compile the plugins](https://github.com/pierreguillot/Camomile/wiki/How-to-compile-the-plugins)   
 [Videos](https://vimeo.com/album/4639971)   
 [Credits](https://github.com/pierreguillot/Camomile/wiki/Credits)    
-[License](https://github.com/pierreguillot/Camomile/blob/master/LICENSE)      
+[License](https://github.com/pierreguillot/Camomile/blob/master/LICENSE)  
+[Older versions](https://github.com/pierreguillot/Camomile/wiki/Older-versions)      
 
-[Older version 0.0.7](https://github.com/pierreguillot/Camomile/wiki/v0.0.7---Instructions)
 
