@@ -5,7 +5,7 @@ git clone --recursive https://github.com/pierreguillot/Camomile.git
 cd Camomile
 ```
 
-### MacOS
+#### MacOS
 To compile the AU, VST & VST3 plugins on MacOS, you first need to compile the static version of libPd for multi instances and multi threads. The static library is expected to be in the folder *libpd/libs*.  Thereafter, you can compile the Camomile plugins. There two options:
 
 - Manual  
@@ -24,7 +24,7 @@ xcodebuild -project Builds/MacOSX/Camomile.xcodeproj -configuration ReleaseFx
 
 If you want to modify the Camomile project, you should use *Camomile.jucer* with the Juce's projucer application. If you want to compile the Audio Unit, after generating the XCode project, you must change the type of the *include_juce_audio_plugin_client_AU.r* located in the folder *JuceLibraryCode* to *Objective-C++ preprocessor*.
 
-### Linux
+#### Linux
 To compile VST plugins on Linux, JUCE requires a large set of dependencies, to install everything you should do this command (for further information you should refer to the JUCE documentation):
 ```bash
 sudo apt-get -qq update
@@ -44,7 +44,7 @@ Then you can compile the Camomile plugin. The makefile are located in the folder
 make -C Builds/LinuxMakefile/ TARGET_ARCH=-m64 CONFIG=Release
 make -C Builds/LinuxMakefile/ TARGET_ARCH=-m64 CONFIG=ReleaseFx
 ```
-### Windows
+#### Windows
 
 First, you should compile libPd with multi instance and multi threads support. The static library is expected to be in the folder *libpd/libs*. For this, you can follow the libPd documentation. You have to use [MinGW-w64](http://mingw-w64.org/doku.php) and to install [msys2](http://msys2.github.io/). The batch scripts offered by the libPd distribution are made for the csharp version without multi instance and multi thread supports. To compile the appropriate c version of libPd, you have change the script (or to use *libpd_mingw64_build.bat*):
 ```makefile
