@@ -11,5 +11,5 @@ Camomile is a set of dynamic plugins with [Pure Data](http://msp.ucsd.edu/softwa
 [Credits](https://github.com/pierreguillot/Camomile/wiki/Credits)    
 [License](https://github.com/pierreguillot/Camomile/blob/master/LICENSE)      
 
-[Older v0.0.7](https://github.com/pierreguillot/Camomile/wiki/v0.0.7---Instructions)
+[Older version 0.0.7](https://github.com/pierreguillot/Camomile/wiki/v0.0.7---Instructions)
 
