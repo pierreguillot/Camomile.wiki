@@ -8,8 +8,8 @@ Camomile is a set of dynamic plugins with [Pure Data](http://msp.ucsd.edu/softwa
 [How to create new plugins](https://github.com/pierreguillot/Camomile/wiki/How-to-create-new-plugins)   
 [How to compile the plugins](https://github.com/pierreguillot/Camomile/wiki/How-to-compile-the-plugins)   
 [Video demonstrations and tutorials](https://vimeo.com/album/4639971)   
-[Credits](https://github.com/pierreguillot/Camomile/wiki/Credits) 
-[License](https://github.com/pierreguillot/Camomile/blob/master/LICENSE)   
+[Credits](https://github.com/pierreguillot/Camomile/wiki/Credits)    
+[License](https://github.com/pierreguillot/Camomile/blob/master/LICENSE)      
 
 [Older v0.0.7](https://github.com/pierreguillot/Camomile/wiki/v0.0.7---Instructions)
 
