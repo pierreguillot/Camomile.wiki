@@ -1,0 +1,3 @@
+The current development version of the plugin is [0.1.0](https://github.com/pierreguillot/Camomile/releases). The current documentation is destined to this version. Even if some minor changes can happen, the general behavior od the version will be preserved.  
+
+The last stable version of the plugin is [0.0.7](https://github.com/pierreguillot/Camomile/releases/tag/v0.0.7-beta). This version will soon become obsolete. Its [documentation](https://github.com/pierreguillot/Camomile/wiki/v0.0.7---Instructions) will be never preserved.
