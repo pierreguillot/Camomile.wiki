@@ -27,4 +27,6 @@ The plugin is now installed and ready to use. The plugin should be visible in th
 
 ![tutorial 1 10](https://user-images.githubusercontent.com/1409918/34649328-3de93794-f3ad-11e7-9415-a647cf9254bc.png)
 
-Once loaded, the graphical user interface of the plugin should be visible.
+Once loaded, the graphical user interface of the plugin should be visible with a flower button at the top-left corner. If the rest of the graphical user interface only displays the message "Plugin Not Valid", it means configuration text file of the plugin has been not found. Most likely, an error has been made while generating the plugin. Click on the flower and select the console to display further information (like the path where the configuration text file is expected). Here again, ensure that you followed the previous steps to generate and to install the plugin, check foe the pre-existing issue and create a new one if there is no solution.
+
+![tutorial 1 14](https://user-images.githubusercontent.com/1409918/34668597-68178da6-f46e-11e7-9d74-de6b945acd91.png)
