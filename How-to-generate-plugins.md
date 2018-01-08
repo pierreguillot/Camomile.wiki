@@ -32,11 +32,11 @@ The distribution contains a set of folders that can be used to generate plugins.
      Specific to Audio Unit plugins (*.component*), the *subtype* value of the *Info.plist* must be changed to the *code* value defined defined in the text file of the plugin folder (see 3rd step). This value is a four characters string with at least one upper case character.
      ![tutorial 1 9](https://user-images.githubusercontent.com/1409918/34649088-fb66c0d0-f3a7-11e7-9364-f04f6adf2566.png)
 
-The plugin is ready to be used within a digital audio workstation. Like for any plugin, the last step is to install the plugin in your operating system's default audio plugins' location or in the audio plugins' location specific to the digital audio workstation. On MacOS, you have to copy the plugin's package (*.vst*, *.vst3* or *.component*). On Windows or Linux, you have to copy the plugin folder that now contains the plugin itself (*.dll*, *.vst3* or *.lib*), the patches, the text file, etc.  
+The plugin is ready to be used within a digital audio workstation. Please read the following section if you need help to install the plugin: [How to install plugins](https://github.com/pierreguillot/Camomile/wiki/How-to-install-plugins).
 
-   ![tutorial 1 10](https://user-images.githubusercontent.com/1409918/34649328-3de93794-f3ad-11e7-9415-a647cf9254bc.png)
 
-###### **Important**: On Windows, the file **libpd.dll** offered by the distribution must be installed. If you use the 32bits plugins on Windows 32bits or the 64bits plugins on Windows 64bits, the  file **libpd.dll** must be installed in the folder **C:\Windows\System32**. If you use the 32bits plugins on Windows 64bits (if your digital audio workstation is 32bits), the  file **libpd.dll** must be installed in the folder **C:\Windows\SysWOW64**.
+
+
 
 
 
