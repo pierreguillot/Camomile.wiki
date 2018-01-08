@@ -10,8 +10,8 @@ Camomile is a set of dynamic plugins with [Pure Data](http://msp.ucsd.edu/softwa
 
 [Download](https://github.com/pierreguillot/Camomile/releases)   
 [How to generate plugins](https://github.com/pierreguillot/Camomile/wiki/How-to-generate-plugins)   
-[How to install plugins](Install)   
-[How to create new plugins](Create)   
+[How to install plugins](https://github.com/pierreguillot/Camomile/wiki/How-to-install-plugins)   
+[How to create new plugins](https://github.com/pierreguillot/Camomile/wiki/How-to-create-new-plugins)   
 [How to compile](https://github.com/pierreguillot/Camomile/wiki/Compile)   
 [Video demonstrations and tutorials](https://vimeo.com/album/4639971)   
 [Credits](Credits)   
