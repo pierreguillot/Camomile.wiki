@@ -1,6 +1,6 @@
 The cross-platform dependencies (libPd, Pure Data, JUCE and the VST SDK), are integrated as submodules to the repository. You need to pull the repository and its submodules:
 
-```makefile
+```
 git clone --recursive https://github.com/pierreguillot/Camomile.git  
 cd Camomile
 ```
@@ -13,12 +13,12 @@ For the first step, you can compile the *libpd-osx-multi* from the project *libp
 
 - Command Line  
  At the root of this directory, you can do the two following commands
-```makefile
+```
 xcodebuild -project libpd/libpd.xcodeproj -target libpd-osx-multi -configuration Release ONLY_ACTIVE_ARCH=NO CONFIGURATION_BUILD_DIR="./libs" | egrep -A 5 "(error|warning):"
 xcodebuild -project Builds/MacOSX/Camomile.xcodeproj -configuration Release
 ```
 And/or for the Fx version of the plugin:
-```makefile
+```
 xcodebuild -project Builds/MacOSX/Camomile.xcodeproj -configuration ReleaseFx
 ```
 
@@ -26,7 +26,7 @@ If you want to modify the Camomile project, you should use *Camomile.jucer* with
 
 ### Linux
 To compile VST plugins on Linux, JUCE requires a large set of dependencies, to install everything you should do this command (for further information you should refer to the JUCE documentation):
-```makefile
+```bash
 sudo apt-get -qq update
 sudo apt-get install -y libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev python-dev libfreetype6-dev libgtk-3-dev libcurl4-gnutls-dev alsa libasound2-dev
 sudo add-apt-repository -y ppa:webkit-team/ppa
@@ -52,6 +52,6 @@ make -C libpd libpd MULTI=true ADDITIONAL_LDFLAGS="-static -static-libgcc" ADDIT
 ```
 
 Then you can compile the Camomile plugin. The Visual Studio 2015 solution and projects are located in the folder *Builds\VisualStudio2015*. With command, you can do
-```makefile
+```bash
 msbuild Builds\VisualStudio2015\Camomile.sln /property:Configuration=Release /property:Platform=x64
 ```
