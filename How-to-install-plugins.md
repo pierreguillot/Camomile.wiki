@@ -1,4 +1,4 @@
-Like for any plugin, before using plugins the last step is to install them in the audio plugins' location specific to the digital audio workstation (please refer to the digital audio workstation documentation) or to the operating system's default audio plugins' location.
+The last step before using the plugin is the installation in the audio plugins' location specific to the digital audio workstation (please refer to the digital audio workstation documentation) or to the operating system's default audio plugins' location.
 
 ---
 #### MacOS
