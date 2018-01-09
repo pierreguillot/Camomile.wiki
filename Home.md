@@ -1,6 +1,6 @@
 Camomile is a set of plugins with [Pure Data](http://msp.ucsd.edu/software.html) embedded. The plugins offer to load and to control patches inside a digital audio workstation. The plugins are available as VST, VST3 and Audio Unit for Windows, Linux and Mac.
 
-[Download the plugins](https://github.com/pierreguillot/Camomile/releases)   
+[Download the plugins](https://github.com/pierreguillot/Camomile/wiki/Download-the-plugins)   
 [How to generate plugins](https://github.com/pierreguillot/Camomile/wiki/How-to-generate-plugins)   
 [How to install plugins](https://github.com/pierreguillot/Camomile/wiki/How-to-install-plugins)   
 [How to create new plugins](https://github.com/pierreguillot/Camomile/wiki/How-to-create-new-plugins)   
