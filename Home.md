@@ -10,5 +10,6 @@ Camomile is a plugin with [Pure Data](http://msp.ucsd.edu/software.html) embedde
 [Demos](https://github.com/pierreguillot/Camomile/wiki/Demos-and-tutorials)   
 [Credits](https://github.com/pierreguillot/Camomile/wiki/Credits)    
 [License](https://github.com/pierreguillot/Camomile/wiki/License)  
-[Older versions](https://github.com/pierreguillot/Camomile/wiki/Older-versions)      
+[Older versions](https://github.com/pierreguillot/Camomile/wiki/Older-versions) 
+[Other Pd Plugins](https://github.com/pierreguillot/Camomile/wiki/Other-Pd-Plugins)      
 
