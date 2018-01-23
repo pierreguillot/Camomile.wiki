@@ -30,8 +30,8 @@ The distribution contains a set of folders that can be used to generate plugins.
      Copy the content of the plugin folder in the *Resources* folder of the plugin package.
      ![tutorial 1 8](https://user-images.githubusercontent.com/1409918/34639533-e27099a0-f2e1-11e7-926c-15c548c84864.png)
 
-     Specific to Audio Unit plugins (*.component*), the *subtype* value of the *Info.plist* must be changed to the *code* value defined in the text file of the plugin folder (see 3rd step). This value is a four characters string with at least one upper case character.
-     ![tutorial 1 9](https://user-images.githubusercontent.com/1409918/34649088-fb66c0d0-f3a7-11e7-9364-f04f6adf2566.png)
+     Specific to Audio Unit plugins (*.component*), the *subtype* value of the *Info.plist* must be changed to the *code* value defined in the text file of the plugin folder (see 3rd step). This value is a four characters string with at least one upper case character. And change the *name* value to the name of the plugin. 
+     ![tutorial 1 9](https://user-images.githubusercontent.com/1409918/35298419-70c6f7c8-0082-11e8-9b95-61510b9f4707.png)
 
 ---
 The plugin is ready to be used within a digital audio workstation. Please read the following section if you need help to install the plugin: [How to install plugins](https://github.com/pierreguillot/Camomile/wiki/How-to-install-plugins).
