@@ -30,7 +30,7 @@ The distribution contains a set of folders that can be used to generate plugins.
      Copy the content of the plugin folder in the *Resources* folder of the plugin package.
      ![tutorial 1 8](https://user-images.githubusercontent.com/1409918/34639533-e27099a0-f2e1-11e7-926c-15c548c84864.png)
 
-     Open in a text editor the file *Info.plist*, and change value of the *Bundle display name* (\<key>CFBundleDisplayName\</key>\<string>*value*\</string>) and the *Bundle name* (\<key>CFBundleName\</key>\<string>*value*\</string>) to the *name* of the plugin. For example: `<key>CFBundleDisplayName</key><string>Bulgroz</string> ... <key>CFBundleName</key><string>Bulgroz</string>`.
+     Open the file *Info.plist* in a text editor , and change the values of the *Bundle display name* (\<key>CFBundleDisplayName\</key>\<string>*value*\</string>) and the *Bundle name* (\<key>CFBundleName\</key>\<string>*value*\</string>) to the *name* of the plugin. For example: `<key>CFBundleDisplayName</key><string>Bulgroz</string> ... <key>CFBundleName</key><string>Bulgroz</string>`.
      ![tutorial 1 14](https://user-images.githubusercontent.com/1409918/35346432-86766d64-0132-11e8-826c-95ad514d37f3.png)
 
      Specific to Audio Unit plugins (*.component*), the *subtype* value of the *Info.plist* must be changed to the *code* value defined in the text file of the plugin folder (see 3rd step). This value is a four characters string with at least one upper case character. And change the *name* value to the name of the plugin. 
