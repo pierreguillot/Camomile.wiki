@@ -3,7 +3,7 @@ The Camomile plugins are a set of meta plugins. It means that the plugins of the
 ![presentation1](https://user-images.githubusercontent.com/1409918/34649620-34b5fbc0-f3b3-11e7-93dd-3ea3bd93188e.png)
 
 ---
-The distribution contains a set of folders that can be used to generate plugins. This tutorial presents how to generate these examples but the approach will be the same for the plugins that you'll create. For MacOS users, you can also watch this [tutorial](https://vimeo.com/253586694). 
+The distribution contains a set of folders that can be used to generate plugins. This tutorial presents how to generate these examples but the approach will be the same for the plugins that you'll create. MacOS users can also watch this [tutorial](https://vimeo.com/253586694). 
 
 1. Open the *Examples* folder in the distribution. Each folder owns the patches and the informations of a plugin.
 ![tutorial 1 1](https://user-images.githubusercontent.com/1409918/34619848-d9a3926c-f243-11e7-8412-8a01e9fb2e8c.png)
