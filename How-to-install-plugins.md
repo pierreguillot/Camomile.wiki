@@ -1,6 +1,8 @@
 The last step before using the plugin is the installation in the audio plugins' location specific to the digital audio workstation (please refer to the digital audio workstation documentation) or to the operating system's default audio plugins' location.
 
 ---
+**Important: If you didn't read the previous section [How to generate plugins](https://github.com/pierreguillot/Camomile/wiki/How-to-generate-plugins), you won't be able to use Camomile properly. MacOS users can also watch this [tutorial](https://vimeo.com/253586694).**
+
 #### MacOS
 
 Copy the VST (*.vst*), VST3 (*.vst3*) or Audio Unit (*.component*) packages to their respectives locations ([Default VST & VST3 location](https://helpcenter.steinberg.de/hc/fr/articles/115000171310-VST-plug-in-locations-on-Mac-OS-X-and-macOS) and [Default Audio Unit location](https://support.apple.com/en-us/HT201532)).
