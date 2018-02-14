@@ -1,3 +1,3 @@
-The current development version of the plugin is [1.0.1](https://github.com/pierreguillot/Camomile/releases). The current documentation is destined to this version. Even if some minor changes can happen, the general behavior of the version will be preserved.  
+The current stable version of the plugin is [1.0.2](https://github.com/pierreguillot/Camomile/releases). The current documentation is destined to this version. Even if some minor changes can happen, the general behavior of the version will be preserved.  
 
-The last stable version of the plugin is [0.0.7](https://github.com/pierreguillot/Camomile/releases/tag/v0.0.7-beta). This version will soon become obsolete. Its [documentation](https://github.com/pierreguillot/Camomile/wiki/v0.0.7---Instructions) will be never preserved.
+The version [0.0.7](https://github.com/pierreguillot/Camomile/releases/tag/v0.0.7-beta) of the plugin is now obsolete but its [documentation](https://github.com/pierreguillot/Camomile/wiki/v0.0.7---Instructions) is preserved.
