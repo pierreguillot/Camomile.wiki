@@ -13,6 +13,8 @@ Copy the VST (*.vst*), VST3 (*.vst3*) or Audio Unit (*.component*) packages to t
  
 Copy the plugin folder that now contains the VST plugin itself (*.lib*) and its dependencies (the patches, the text file, etc.) to its specific location ([Default VST location](http://www.manual.ardour.org/working-with-plugins/getting-plugins)).
 
+###### **Important**: On Linux, the file **libpd.so** must be installed. Unfortunately, I forgot to add it to the distribution. I will fix this for the version 1.0.3 but for the moment, please refer to this issue: [#89](https://github.com/pierreguillot/Camomile/issues/89).
+
 ![tutorial 1 12](https://user-images.githubusercontent.com/1409918/34666622-896819b6-f465-11e7-95ca-a08cfd558a70.png)  
 
 #### Windows
