@@ -53,5 +53,6 @@ make -C libpd libpd MULTI=true ADDITIONAL_LDFLAGS="-static -static-libgcc" ADDIT
 
 Then you can compile the Camomile plugin. The Visual Studio 2015 solution and projects are located in the folder *Builds\VisualStudio2015*. With command, you can do
 ```bash
-msbuild Builds\VisualStudio2015\Camomile.sln /property:Configuration=Release /property:Platform=x64
+msbuild \Instrument\Builds\VisualStudio2015\Camomile.sln /property:Configuration=Release
+msbuild \Effect\Builds\VisualStudio2015\CamomileFx.sln /property:Configuration=Release
 ```
