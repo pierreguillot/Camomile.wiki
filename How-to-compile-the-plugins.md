@@ -32,16 +32,18 @@ sudo apt-get -qq update
 sudo apt-get install -y libwebkit2gtk-4.0-37 libwebkit2gtk-4.0-dev
 ```
 
-First, you should compile libPd with multi instance and multi threads support. The static library is expected to be in the folder *libpd/libs*. For this, you can follow the libPd documentation or do:
+Then you can generate a libpd makefile using CMake and compile the plugins with the commands:
+```
+mkdir Dependencies/LibPd/build 
+mkdir Dependencies/LibPd/build/makefile/ 
+cd Dependencies/LibPd/build/makefile
+cmake -DCMAKE_BUILD_TYPE=Release ../..
+cd ../../../..
+make -C Dependencies/LibPd/build/makefile libpdstatic
+make -C Instrument/Builds/LinuxMakefile TARGET_ARCH=-m64 CONFIG=Release
+make -C Effect/Builds/LinuxMakefile TARGET_ARCH=-m64 CONFIG=Release
+```
 
-```makefile
-make -C libpd/ UTIL=true EXTRA=true ADDITIONAL_CFLAGS="-DPDINSTANCE=1 -DPDTHREADS=1"
-```
-Then you can compile the Camomile plugin. The makefile are located in the folder *Builds/LinuxMakefile*. You can specify the target with with *TARGET_ARCH* (-m32 or -m64) and the configuration with *CONFIG* (Debug, DebugFx, Releaseo r ReleaseFx). For example:
-```makefile
-make -C Builds/LinuxMakefile/ TARGET_ARCH=-m64 CONFIG=Release
-make -C Builds/LinuxMakefile/ TARGET_ARCH=-m64 CONFIG=ReleaseFx
-```
 #### Windows
 
 First, you should compile libPd with multi instance and multi threads support. The static library is expected to be in the folder *libpd/libs*. For this, you can follow the libPd documentation. You have to use [MinGW-w64](http://mingw-w64.org/doku.php) and to install [msys2](http://msys2.github.io/). The batch scripts offered by the libPd distribution are made for the csharp version without multi instance and multi thread supports. To compile the appropriate c version of libPd, you have change the script (or to use *libpd_mingw64_build.bat*):
