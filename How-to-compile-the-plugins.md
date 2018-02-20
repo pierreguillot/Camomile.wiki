@@ -6,23 +6,21 @@ cd Camomile
 ```
 
 #### MacOS
-To compile the AU, VST & VST3 plugins on MacOS, you first need to compile the static version of libPd for multi instances and multi threads. The static library is expected to be in the folder *libpd/libs*.  Thereafter, you can compile the Camomile plugins. There two options:
-
-- Manual  
-For the first step, you can compile the *libpd-osx-multi* from the project *libpd.xcodeproj* located in the *libpd* folder (don't forget to change the destination folder). Then you can compile all the targets of the the project *Camomile.xcodeproj* located in *Builds/MacOSX*. If you want the Fx version of the plugin, you must change the configuration to *ReleaseFx* or *DebugFx*.
-
-- Command Line  
- At the root of this directory, you can do the two following commands
+To compile the AU, VST & VST3 plugins on MacOS, you first need to compile the static version of libPd for multi instances and multi threads. The static library is expected to be in the folder *libpd/libs*. At the root of this directory, you can do the two following commands to generate the libpd project using CMake:
 ```
-xcodebuild -project libpd/libpd.xcodeproj -target libpd-osx-multi -configuration Release ONLY_ACTIVE_ARCH=NO CONFIGURATION_BUILD_DIR="./libs" | egrep -A 5 "(error|warning):"
-xcodebuild -project Builds/MacOSX/Camomile.xcodeproj -configuration Release
-```
-And/or for the Fx version of the plugin:
-```
-xcodebuild -project Builds/MacOSX/Camomile.xcodeproj -configuration ReleaseFx
+mkdir Dependencies/LibPd/build 
+mkdir Dependencies/LibPd/build/xcode/ 
+cd Dependencies/LibPd/build/xcode
+cmake -GXcode ../..
+cd ../../../..
 ```
 
-If you want to modify the Camomile project, you should use *Camomile.jucer* with the Juce's projucer application. If you want to compile the Audio Unit, after generating the XCode project, you must change the type of the *include_juce_audio_plugin_client_AU.r* located in the folder *JuceLibraryCode* to *Objective-C++ preprocessor*.
+Thereafter, you can compile both libpd and the Camomile plugins using the scheme *Camomile-libpd* from the Xcode workspace *Camomile* or using the command: 
+```
+xcodebuild -workspace Camomile.xcworkspace -scheme Camomile-libpd -configuration Release
+```
+
+If you want to modify the Camomile projects, you should use *Camomile.jucer* and *CamomileFx.jucer* located in the *Instrument* and the *Effect* folders with the Juce's projucer application. If you want to compile the Audio Unit, after generating the XCode projects, you must change the type of the *include_juce_audio_plugin_client_AU.r* located in the folder *JuceLibraryCode* to *Objective-C++ preprocessor*.
 
 #### Linux
 To compile VST plugins on Linux, JUCE requires a large set of dependencies, to install everything you should do this command (for further information you should refer to the JUCE documentation):
