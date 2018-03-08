@@ -1,3 +1,2 @@
 - [Pierre Guillot's demos and tutorials on Vimeo](https://vimeo.com/album/4639971)
 - [Camomile patches on patchstorage](https://patchstorage.com/)
-- [MyExample]()
