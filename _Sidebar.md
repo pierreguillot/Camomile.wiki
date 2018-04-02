@@ -9,4 +9,4 @@
 - [Demos](https://github.com/pierreguillot/Camomile/wiki/Demos-and-tutorials)   
 - [Credits](https://github.com/pierreguillot/Camomile/wiki/Credits)   
 - [License](https://github.com/pierreguillot/Camomile/wiki/License) 
-- [Older versions](https://github.com/pierreguillot/Camomile/wiki/Older-versions)   
+- [Historic](https://github.com/pierreguillot/Camomile/wiki/Historic)   
