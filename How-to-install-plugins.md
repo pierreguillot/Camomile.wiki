@@ -19,8 +19,6 @@ Copy the plugin folder that now contains the VST plugin itself (*.lib*) and its 
    
 Copy the plugin folder that now contains the VST (*.dll*) and/or VST3 (*.vst3*) plugin and its dependencies (the patches, the text file, etc.) to its specific location ([Default VST & VST3 location](https://helpcenter.steinberg.de/hc/fr/articles/115000177084-VST-plug-in-locations-on-Windows)).
 
-###### **Important**: On Windows, the file **libpd.dll** offered by the distribution must be installed. If you use the 32bits plugins on Windows 32bits or the 64bits plugins on Windows 64bits, the  file **libpd.dll** must be installed in the folder **C:\Windows\System32**. If you use the 32bits plugins on Windows 64bits (if your digital audio workstation is 32bits), the  file **libpd.dll** must be installed in the folder **C:\Windows\SysWOW64**.
-
 ![tutorial 1 13](https://user-images.githubusercontent.com/1409918/34666758-2b434c38-f466-11e7-8d0e-cc250f48e7bd.png)
 
 ---
