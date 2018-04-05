@@ -2,10 +2,13 @@ Work in progress. For the moment, please refer to this issue: [How to create a p
 
 ## Menu
 
+* How to use openpanel and savepanel
+* How to save and load extra data with the state information of the plugin
 
+---
 ### How to use openpanel and savepanel
 
-From the patch, send the message `[openpanel(` or `[savepanel(` to the plugin via the object `[send]` with the symbol **camomile**: `[send camomile]`. In the message, you can use an optional argument for the default path, for example `[openpanel ~/Desktop/(`. The plugin will show a dialog window and once a file has been selected, it will send back a message containing the path of the file selected that can be received via the `[receive]` with the  symbols **openpanel** or **savepanel**: `[receive openpanel]` or `[receive savepanel]`.  Here is an example: [patch](https://github.com/pierreguillot/Camomile/files/1727317/Panel.zip).
+From the patch, send the message `[openpanel(` or `[savepanel(` to the plugin via the object `[send]` with the symbol **camomile**: `[send camomile]`. In the message, you can use an optional argument for the default path, for example `[openpanel ~/Desktop/(`. The plugin will show a dialog window and once a file has been selected, it will send back a message containing the path of the file selected that can be received via the object `[receive]` with the  symbols **openpanel** or **savepanel**: `[receive openpanel]` or `[receive savepanel]`.  Here is an example: [patch](https://github.com/pierreguillot/Camomile/files/1727317/Panel.zip).
 
 
 <img width="213" alt="Panel" src="https://user-images.githubusercontent.com/1409918/38365227-d2251e8c-38db-11e8-98f5-f482210464a5.png">
@@ -19,3 +22,24 @@ A small patching trick can be used to route the path received depending on which
 **Important**: Loading or saving a file from or to your hard drive is time expensive and the operation can generate crackles and glitches and even crashes because audio doesn't wait! To avoid such problem, you should use the flag **-s** in the message sent to camomile to suspend the processing when the plugin send back the results: `[openpanel -s(` or `[savepanel -s(`.  Here is an example: [patch](https://github.com/pierreguillot/Camomile/files/1880001/PanelSuspend.zip)
 
 <img width="146" alt="panelSuspend" src="https://user-images.githubusercontent.com/1409918/38365987-a7a389a2-38de-11e8-91d2-a88a987feab5.png">
+
+---
+### How to save and load extra data with the state information of the plugin
+
+When saving its state information, the plugin sends a bang to the patch via the object `[receive]` with the symbol **save**: `[receive save]`. The patch can use this notification to send back data that should be saved to the plugin. Use the message `[save(` followed by arguments via the object `[send]` with the symbol **camomile**: `[send camomile]`. Several messages `[save(` can be used to save a list of distinct data.
+
+Here a simple example that demonstrate how the plugin can save the content of two arrays with the plugin state information:
+
+![Save](https://user-images.githubusercontent.com/1409918/36374817-04676c16-156d-11e8-9eef-1c7c8ab1ff86.png)
+
+When loading a state, the plugin sends back the messages via the symbol `load`. If several messages have been saved with the state, all these messages will be sent back in the same order.
+
+Here a simple example that demonstrate how the plugin can set the content of two arrays with the plugin state information:
+
+![Load](https://user-images.githubusercontent.com/1409918/36374834-14890398-156d-11e8-8467-0763ab7ed7ff.png)
+
+**Important:  Some DAW don't load the state information of the plugin if the plugin doesn't have any parameter. To ensure that the method will be called, you can create a dummy parameter (with the property `-auto false` if you don't want it to be automatable). Most of the time, the DAW will save the state information just after loading them, so you should avoid using mechanism that implies a delay.**
+
+Here another example with a text object:
+
+![Text](https://user-images.githubusercontent.com/1409918/36414285-0fb938fa-1622-11e8-9223-3814777be145.png)
