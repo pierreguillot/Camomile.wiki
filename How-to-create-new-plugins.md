@@ -2,10 +2,49 @@ Work in progress. For the moment, please refer to this issue: [How to create a p
 
 ## Menu
 
+* [How to manage audio](#how-to-manage-audio)
 * [How to use openpanel and savepanel](#how-to-use-openpanel-and-savepanel)
 * How to save and load extra data with the state information of the plugin
 
 ---
+### How to manage audio
+
+To process audio, the an audio buses supported by the plugin must be defined. An audio bus is a channels configuration and corresponds to a number of input audio channels and a number of output audio channels. In the plugin properties' text file, use the entry `bus` followed by the number of input audio channels and the number of output audio channels to add a new bus to the plugin.  
+
+- Adds support for two input channels with two output channels: 
+```
+bus 2 2;
+```     
+- Adds support for zero input channel with two output channels: 
+```
+bus 0 2;
+```    
+- Adds support for one input channel with two output channels:  
+```
+bus 1 2;
+``` 
+
+Important, the plugin should not be have the MIDI only option true.
+
+#### Side-chain and multichannel support
+
+In theory, a plugin accepts any number of input audio channels and any number of output audio channels but in practice, most of the digital audio workstations highly restrict the possible configurations. Nevertheless with digital audio workstation that well supports multichannel, the audio buses can be very varied. Some digital audio workstations also support several buses that could be useful if the patch adapts the processing to the channels configurations or to add a side-chain. For example:   
+
+Adds support for the main bus defined by two input channels with two output channels and a side-chain defined by one input channel with zero output channel:
+```
+bus 2 2;
+bus 1 0;
+```
+
+Adds support for one input channels with two output channel with two, eight, sixteen or sixty four output channels:
+```
+bus 1 2;
+bus 1 8;
+bus 1 16;
+bus 1 64;
+```
+
+
 ### How to use openpanel and savepanel
 
 From the patch, send the message `[openpanel(` or `[savepanel(` to the plugin via the object `[send camomile]`. The plugin will show a dialog window and once a file has been selected, it will send back a message containing the path of the file selected that can be received via respectively the objects `[receive openpanel]` and `[receive savepanel]`. In the message, you can use an optional argument to use a default path, for example `[openpanel ~/Desktop/(`. Here is an example: [patch](https://github.com/pierreguillot/Camomile/files/1727317/Panel.zip).
