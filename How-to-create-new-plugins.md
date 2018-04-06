@@ -11,10 +11,10 @@ Work in progress. For the moment, please refer to this issue: [How to create a p
 
 To process audio, the an audio buses supported by the plugin must be defined. An audio bus is a channels configuration and corresponds to a number of input audio channels and a number of output audio channels. In the plugin properties' text file, use the entry `bus` followed by the number of input audio channels and the number of output audio channels to add a new bus to the plugin. Then, simply use the objects `[adc~]` and `[dac~]`with the standard syntax of arguments to receive and to send the audio signals.
 
-| 2 input channels with 2 output channels | 0 input channels with 2 output channels | 1 input channels with 2 output channels |
-| :-------------: | :-------------: | :-------------: |
-|    `bus 2 2;`   |    `bus 0 2;`   |    `bus 1 2;`   |
-| <img width="161" alt="screen shot 2018-04-06 at 5 36 15 pm" src="https://user-images.githubusercontent.com/1409918/38430269-187daaa8-39c1-11e8-98cb-9db98d14579f.png"> | <img width="153" alt="screen shot 2018-04-06 at 5 39 08 pm" src="https://user-images.githubusercontent.com/1409918/38430411-77adc026-39c1-11e8-9efb-5d8f74e46957.png"> | |
+| 2 input channels with 2 output channels | 0 input channel with 2 output channels | 1 input channel with 2 output channels | 4 input channels with 0 output channel |
+| :-------------: | :-------------: | :-------------: | :-------------: |
+|    `bus 2 2;`   |    `bus 0 2;`   |    `bus 1 2;`   |    `bus 4 0;`   |
+| <img width="161" alt="screen shot 2018-04-06 at 5 36 15 pm" src="https://user-images.githubusercontent.com/1409918/38430269-187daaa8-39c1-11e8-98cb-9db98d14579f.png"> | <img width="153" alt="screen shot 2018-04-06 at 5 39 08 pm" src="https://user-images.githubusercontent.com/1409918/38430411-77adc026-39c1-11e8-9efb-5d8f74e46957.png"> | | |
 
 
 Important, the plugin should not be have the MIDI only option true.
