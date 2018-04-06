@@ -8,7 +8,7 @@ Work in progress. For the moment, please refer to this issue: [How to create a p
 ---
 ### How to use openpanel and savepanel
 
-From the patch, send the message `[openpanel(` or `[savepanel(` to the plugin via the object `[send]` with the symbol **camomile**: `[send camomile]`. In the message, you can use an optional argument for the default path, for example `[openpanel ~/Desktop/(`. The plugin will show a dialog window and once a file has been selected, it will send back a message containing the path of the file selected that can be received via the object `[receive]` with the  symbols **openpanel** or **savepanel**: `[receive openpanel]` or `[receive savepanel]`.  Here is an example: [patch](https://github.com/pierreguillot/Camomile/files/1727317/Panel.zip).
+From the patch, send the message `[openpanel(` or `[savepanel(` to the plugin via the object [send camomile]`. The plugin will show a dialog window and once a file has been selected, it will send back a message containing the path of the file selected that can be received via the object `[receive openpanel]` or `[receive savepanel]`. In the message, you can use an optional argument to use a default path, for example `[openpanel ~/Desktop/(`. Here is an example: [patch](https://github.com/pierreguillot/Camomile/files/1727317/Panel.zip).
 
 
 <img width="213" alt="Panel" src="https://user-images.githubusercontent.com/1409918/38365227-d2251e8c-38db-11e8-98f5-f482210464a5.png">
@@ -26,7 +26,7 @@ A small patching trick can be used to route the path received depending on which
 ---
 ### How to save and load extra data with the state information of the plugin
 
-When saving its state information, the plugin sends a bang to the patch via the object `[receive]` with the symbol **save**: `[receive save]`. The patch can use this notification to send back data that should be saved to the plugin. Use the message `[save(` followed by arguments via the object `[send]` with the symbol **camomile**: `[send camomile]`. Several messages `[save(` can be used to save a list of distinct data.
+When saving its state information, the plugin sends a bang to the patch via the object `[receive save]`. The patch can use this notification to send back data that should be saved to the plugin. Use the message `[save(` followed by arguments via the object `[send camomile]`. Several messages `[save(` can be used to save a list of distinct data.
 
 Here a simple example that demonstrate how the plugin can save the content of two arrays with the plugin state information:
 
