@@ -13,10 +13,10 @@ To process audio, the an audio buses supported by the plugin must be defined. An
 
 Here are examples:  
 
-| 2 input channels <p> </p> 2 output channels | 0 input channel <p> </p> 2 output channels | 1 input channel <p> </p> 2 output channels | 4 input channels <p> </p> 0 output channel |
-| :-------------: | :-------------: | :-------------: | :-------------: |
-|    `bus 2 2;`   |    `bus 0 2;`   |    `bus 1 2;`   |    `bus 4 0;`   |
-| <img width="161" alt="screen shot 2018-04-06 at 5 36 15 pm" src="https://user-images.githubusercontent.com/1409918/38430269-187daaa8-39c1-11e8-98cb-9db98d14579f.png"> | <img width="153" alt="screen shot 2018-04-06 at 5 39 08 pm" src="https://user-images.githubusercontent.com/1409918/38430411-77adc026-39c1-11e8-9efb-5d8f74e46957.png"> | | |
+| Configuration | 2 input channels <p> </p> 2 output channels | 0 input channel <p> </p> 2 output channels | 1 input channel <p> </p> 2 output channels | 4 input channels <p> </p> 0 output channel |
+| :-------------: | :-------------: | :-------------: | :-------------: | :-------------: |
+| **Properties File** |    `bus 2 2;`   |    `bus 0 2;`   |    `bus 1 2;`   |    `bus 4 0;`   |
+| **Patch** |  <img width="161" alt="screen shot 2018-04-06 at 5 36 15 pm" src="https://user-images.githubusercontent.com/1409918/38430269-187daaa8-39c1-11e8-98cb-9db98d14579f.png"> | <img width="153" alt="screen shot 2018-04-06 at 5 39 08 pm" src="https://user-images.githubusercontent.com/1409918/38430411-77adc026-39c1-11e8-9efb-5d8f74e46957.png"> | | |
 
 
 Important, the plugin should not be have the MIDI only option true.
