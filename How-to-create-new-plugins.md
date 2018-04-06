@@ -19,7 +19,7 @@ Here are examples:
 |  <img width="161" alt="screen shot 2018-04-06 at 5 36 15 pm" src="https://user-images.githubusercontent.com/1409918/38430269-187daaa8-39c1-11e8-98cb-9db98d14579f.png"> | <img width="153" alt="screen shot 2018-04-06 at 5 39 08 pm" src="https://user-images.githubusercontent.com/1409918/38430411-77adc026-39c1-11e8-9efb-5d8f74e46957.png"> | | |
 
 
-Important, the plugin should not be have the MIDI only option true.
+**Important**: the plugin should not be have the MIDI only option true.
 
 #### Side-chain and multichannel support
 
