@@ -2,7 +2,7 @@ Work in progress. For the moment, please refer to this issue: [How to create a p
 
 ## Menu
 
-* How to use openpanel and savepanel
+* [How to use openpanel and savepanel](#how-to-use-openpanel-and-savepanel)
 * How to save and load extra data with the state information of the plugin
 
 ---
