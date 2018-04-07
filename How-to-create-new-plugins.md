@@ -1,4 +1,4 @@
-Work in progress. For the moment, please refer to this issue: [How to create a plugin #73](https://github.com/pierreguillot/Camomile/issues/73).
+Work in progress. For the moment, please also refer to this issue: [How to create a plugin #73](https://github.com/pierreguillot/Camomile/issues/73).
 
 ## Menu
 
