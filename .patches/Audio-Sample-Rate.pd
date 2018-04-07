@@ -1,0 +1,17 @@
+#N canvas 467 231 450 300 10;
+#X obj 52 44 receive pd;
+#X obj 52 65 route dsp;
+#X obj 52 86 sel 1;
+#X obj 52 107 samplerate~;
+#X floatatom 52 128 5 0 0 0 - - -, f 5;
+#X obj 52 228 nbx 5 14 -1e+37 1e+37 0 0 empty empty empty 0 -8 0 10
+-262144 -1 -1 44100 256;
+#X text 50 5 Retrieves the sample rate when the audio starts, f 17
+;
+#X text 58 130 <- Use the sample rate to adapt the digital signal processing
+, f 17;
+#X connect 0 0 1 0;
+#X connect 1 0 2 0;
+#X connect 2 0 3 0;
+#X connect 3 0 4 0;
+#X connect 4 0 5 0;

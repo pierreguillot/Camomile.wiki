@@ -1,0 +1,13 @@
+#N canvas 260 243 450 300 10;
+#X obj 82 96 adc~ 1 2;
+#X obj 82 217 dac~ 1 2, f 16;
+#X obj 175 96 adc~ 3;
+#X obj 82 148 compressor~, f 16;
+#X text 174 58 Receives from the side-chain, f 12;
+#X text 81 58 Receives from the main bus, f 12;
+#X text 88 187 Sends to the main bus, f 12;
+#X connect 0 0 3 0;
+#X connect 0 1 3 1;
+#X connect 2 0 3 2;
+#X connect 3 0 1 0;
+#X connect 3 1 1 1;
