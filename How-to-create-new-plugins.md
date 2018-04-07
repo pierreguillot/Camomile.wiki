@@ -14,9 +14,12 @@ Work in progress. For the moment, please also refer to this issue: [How to creat
   * [Midi In](#midi-in)
   * [Midi Out](#midi-out)
   * [Midi Only](#midi-only)
-* [How to manage play head information]
-* [How to use openpanel and savepanel](#how-to-use-openpanel-and-savepanel)
-* How to save and load extra data with the state information of the plugin
+* [Play Head](#play-head)
+* [Parameter](#parameter)
+* [Program](#program)
+* [Graphical Interface](#graphical-interface)
+* [Openpanel and Savepanel](#how-to-use-openpanel-and-savepanel)
+* [Save and load extra data]() with the state information of the plugin
 
 ---
 ### Audio
