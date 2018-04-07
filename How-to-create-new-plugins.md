@@ -3,6 +3,8 @@ Work in progress. For the moment, please refer to this issue: [How to create a p
 ## Menu
 
 * [How to manage audio](#how-to-manage-audio)
+* [How to manage MIDI]()
+* [How to manage play head information]()
 * [How to use openpanel and savepanel](#how-to-use-openpanel-and-savepanel)
 * How to save and load extra data with the state information of the plugin
 
