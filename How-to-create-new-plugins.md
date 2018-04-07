@@ -23,7 +23,7 @@ Work in progress. For the moment, please also refer to this issue: [How to creat
 
 The use of audio in your plugin is simple, the only thing required is to define the supported configuration of audio channels. However, many options and properties can be implemented and used to adapt the audio processing to the audio context and to offer more flexibility.
 
-**Important**: The plugin should not be [MIDI only](#MIDI-Only). Ensure that the entry `midionly` is not defined or false (`midionly false`).
+**Important**: The plugin should not be [MIDI only](#midi-only). Ensure that the entry `midionly` is not defined or false (`midionly false`).
 
 ##### Main Audio Bus
 
