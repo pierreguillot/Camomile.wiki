@@ -2,9 +2,9 @@ Work in progress. For the moment, please refer to this issue: [How to create a p
 
 ## Menu
 
-* [Audio](#Audio)
-  * [Main Audio Bus](#Main-Audio-Bus)
-  * [Sample Rate](#Sample-Rate)
+* [Audio](#audio)
+  * [Main Audio Bus](#main-audio-bus)
+  * [Sample Rate](#sample-rate)
   * [Block Size](#Block-Size)
   * [Latency](#Latency)
   * [Tail Length](#Tail-Length)
