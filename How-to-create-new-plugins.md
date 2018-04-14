@@ -131,7 +131,7 @@ The object outputs lists of messages with different symbol selectors that can be
 
 <img width="443" alt="MIDI Play Head Example" src="./.images/MIDI-Playhead-2.png">
 
-These information can be used to control the patch like generating MIDI notes. For example, using the current play head position in units of quarter-notes with the time signature and the last bar information can be used to compute the play head position in the current bar and the remaining beats in the bar and each new beat can generate a note. See this [patch](./.patches/PlayHead.pd) for an example.
+These information can be used to control the patch like generating MIDI notes. For example, using the current play head position in units of quarter-notes with the time signature and the last bar information can be used to compute the play head position in the current bar and the remaining beats in the bar and each new beat can generate a note. Here is an example: <a href="./.patches/PlayHead.pd">patch</a>.
 
 ### How to use openpanel and savepanel
 
