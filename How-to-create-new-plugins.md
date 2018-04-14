@@ -175,7 +175,7 @@ param -name Octave -min -3 -max 3 -default -1 -nsteps 7;
 param -name Waveform -list Triangle/Sine/Narrow Rectangular/Square -default 2;
 ```
 
-And here are the resulting interface in the digital audio workstation with the default values:
+And here is the resulting interface in the digital audio workstation with the default values:
 
 <p align="center">
 <img width="433" alt="Parameter Representation" src="./.images/Parameter-1.png">
