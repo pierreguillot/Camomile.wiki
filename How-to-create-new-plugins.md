@@ -179,7 +179,7 @@ param -name Waveform -list Triangle/Sawtooth/Narrow Rectangular/Square -default 
 And here are the resulting interface in the digital audio workstation with the default values:
 
 <p align="center">
-<img width="390" alt="Parameter Representation" src="./.images/Parameter-1.png">
+<img width="433" alt="Parameter Representation" src="./.images/Parameter-1.png">
 </p>
 
 #### Communication
