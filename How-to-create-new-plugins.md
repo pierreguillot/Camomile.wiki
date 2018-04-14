@@ -173,7 +173,6 @@ param -name Modulation -label % -min 0 -max 100 -default 0;
 param -name Volume -label dB -min -90 -max 0 -default 0;
 param -name Octave -min -3 -max 3 -default -1 -nsteps 7;
 param -name Waveform -list Triangle/Sine/Narrow Rectangular/Square -default 2;
-
 ```
 
 And here are the resulting interface in the digital audio workstation with the default values:
