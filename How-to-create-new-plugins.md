@@ -16,7 +16,7 @@ Work in progress. For the moment, please also refer to this issue: [How to creat
   * [Midi Only](#midi-only)
   * [Play Head](#play-head)
 * [Parameter](#parameter)
-  * [Definition](#parameter-defintion)
+  * [Definition](#parameters-definition)
   * [Communication](#communication)
 * [Program](#program)
 * [Graphical Interface](#graphical-interface)
@@ -168,11 +168,11 @@ A dash `-`  with a name allows to define an option. The options are:
 Here are examples of parameters definition:
 
 ```
-param -name Frequency -min 0 -max 2000 -default 220;
+param -name Frequency -label Hz -min 0 -max 2000 -default 220;
 param -name Modulation -label % -min 0 -max 100 -default 0;
 param -name Volume -label dB -min -90 -max 0 -default 0;
-param -name Octave -min -3 -max 3 -default 0 -nsteps 7;
-param -name Waveform -list Triangular/Sawtooth/Narrow Rectangular/Square -default 2;
+param -name Octave -min -3 -max 3 -default -1 -nsteps 7;
+param -name Waveform -list Triangle/Sawtooth/Narrow Rectangular/Square -default 2;
 
 ```
 
