@@ -1,0 +1,21 @@
+#N canvas 295 214 243 218 10;
+#X obj 20 47 bng 15 250 50 0 empty empty empty 17 7 0 10 -262144 -1
+-1;
+#X obj 61 47 bng 15 250 50 0 empty empty empty 17 7 0 10 -262144 -1
+-1;
+#X msg 20 112 openpanel;
+#X obj 20 133 s camomile;
+#X obj 20 159 r openpanel;
+#X obj 20 180 print openpanel;
+#X obj 121 180 print savepanel;
+#X msg 61 87 savepanel ~/Desktop/;
+#X text 54 29 Save;
+#X text 13 29 Open;
+#X obj 121 159 r savepanel;
+#X connect 0 0 2 0;
+#X connect 1 0 7 0;
+#X connect 2 0 3 0;
+#X connect 4 0 5 0;
+#X connect 7 0 3 0;
+#X connect 10 0 6 0;
+#X coords 0 -1 1 1 85 60 2 10 10;

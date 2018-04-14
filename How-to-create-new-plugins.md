@@ -131,24 +131,24 @@ The object outputs lists of messages with different symbol selectors that can be
 
 <img width="443" alt="MIDI Play Head Example" src="./.images/MIDI-Playhead-2.png">
 
-These information can be used to control the patch like generating MIDI notes. For example, using the current play head position in units of quarter-notes with the time signature and the last bar information can be used to compute the play head position in the current bar and the remaining beats in the bar and each new beat can generate a note. Here is an example: <a href="./.patches/PlayHead.pd">patch</a>.
+These information can be used to control the patch like generating MIDI notes. For example, using the current play head position in units of quarter-notes with the time signature and the last bar information can be used to compute the play head position in the current bar and the remaining beats in the bar and each new beat can generate a note. Here is an example: [patch](./.patches/PlayHead.pd).
 
 ### How to use openpanel and savepanel
 
-From the patch, send the message `[openpanel(` or `[savepanel(` to the plugin via the object `[send camomile]`. The plugin will show a dialog window and once a file has been selected, it will send back a message containing the path of the file selected that can be received via respectively the objects `[receive openpanel]` and `[receive savepanel]`. In the message, you can use an optional argument to use a default path, for example `[openpanel ~/Desktop/(`. Here is an example: [patch](https://github.com/pierreguillot/Camomile/files/1727317/Panel.zip).
+From the patch, send the message `[openpanel(` or `[savepanel(` to the plugin via the object `[send camomile]`. The plugin will show a dialog window and once a file has been selected, it will send back a message containing the path of the file selected that can be received via respectively the objects `[receive openpanel]` and `[receive savepanel]`. In the message, you can use an optional argument to use a default path, for example `[openpanel ~/Desktop/(`. Here is an example: [patch](./.patches/Panel.pd).
 
 
-<img width="213" alt="Panel" src="https://user-images.githubusercontent.com/1409918/38365227-d2251e8c-38db-11e8-98f5-f482210464a5.png">
+<img width="213" alt="Panel" src="./.images/Panel.png">
 
-A small patching trick can be used to route the path received depending on which graphical object is clicked. These can be useful if the openpanel or savepanel functionalities must be used for several purposes, for example to load several sound files. Here is an example: [patch](https://github.com/pierreguillot/Camomile/files/1879970/PanelDouble.zip).
-
-
-<img width="145" alt="PanelMulti" src="https://user-images.githubusercontent.com/1409918/38365384-6314e09e-38dc-11e8-930b-cf89307504ab.png">
+A small patching trick can be used to route the path received depending on which graphical object is clicked. These can be useful if the openpanel or savepanel functionalities must be used for several purposes, for example to load several sound files. Here is an example: [patch](./.patches/PanelDouble.pd).
 
 
-**Important**: Loading or saving a file from or to your hard drive is time expensive and the operation can generate crackles and glitches and even crashes because audio doesn't wait! To avoid such problem, you should use the flag **-s** in the message sent to camomile to suspend the processing when the plugin send back the results: `[openpanel -s(` or `[savepanel -s(`.  Here is an example: [patch](https://github.com/pierreguillot/Camomile/files/1880001/PanelSuspend.zip)
+<img width="145" alt="PanelDouble" src="./.images/PanelDouble.png">
 
-<img width="146" alt="panelSuspend" src="https://user-images.githubusercontent.com/1409918/38365987-a7a389a2-38de-11e8-91d2-a88a987feab5.png">
+
+**Important**: Loading or saving a file from or to your hard drive is time expensive and the operation can generate crackles and glitches and even crashes because audio doesn't wait! To avoid such problem, you should use the flag **-s** in the message sent to camomile to suspend the processing when the plugin send back the results: `[openpanel -s(` or `[savepanel -s(`.  Here is an example: [patch](./.patches/PanelSuspend.pd).
+
+<img width="146" alt="PanelSuspend" src="./.images/PanelSuspend.png">
 
 ---
 ### How to save and load extra data with the state information of the plugin

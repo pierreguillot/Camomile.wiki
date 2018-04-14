@@ -1,0 +1,14 @@
+#N canvas 629 205 312 351 10;
+#X obj 20 47 bng 15 250 50 0 empty empty empty 17 7 0 10 -262144 -1
+-1;
+#X obj 20 95 s camomile;
+#X obj 19 129 r openpanel;
+#X text 13 29 Open;
+#X text 29 149 <- Audio suspended;
+#X msg 20 74 openpanel -s;
+#X obj 19 193 print;
+#X text 28 174 Path;
+#X connect 0 0 5 0;
+#X connect 2 0 6 0;
+#X connect 5 0 1 0;
+#X coords 0 -1 1 1 85 60 2 10 10;
