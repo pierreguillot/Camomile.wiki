@@ -26,7 +26,7 @@ Work in progress. For the moment, please also refer to this issue: [How to creat
 ---
 ### Audio
 
-The use of audio in your plugin is simple, the only thing required is to define the supported configuration of audio channels. However, many options and properties can be implemented and used to adapt the audio processing to the audio context and to offer more flexibility.
+The use of audio only requires to define the supported configuration of audio channels. However, many options and properties can be implemented and used to adapt the audio processing to the audio context and to offer more flexibility.
 
 **Important**: The plugin should not be [MIDI only](#midi-only). Ensure that the entry `midionly` is not defined or false (`midionly false`).
 
@@ -50,7 +50,7 @@ The digital audio workstation controls the sample rate of the audio chain. When 
 
 #### Block Size
 
-The digital audio workstation controls the size of the audio block, the number of samples per audio block, of the audio chain. Although the size of the audio block can be set in the preferences of the digital audio workstation, the number of samples per audio block is not guaranteed and may vary with each block. In addition, Pd internally requires that the block size be 64 samples but the plugin manages the proper operation of both systems - using a default latency of 64 samples but which is compensated by the digital audio workstation. In the main patch, the size of the audio block will always be 64 samples but it is still possible to use a larger or smaller block size in the abstractions and sub-patches using the object `[block ~]`.
+The digital audio workstation controls the size of the audio block, the number of samples per audio block, of the audio chain. Although the size of the audio block can be set in the preferences of the digital audio workstation, the number of samples per audio block is not guaranteed and may vary with each block. In addition, Pd internally requires that the block size be 64 samples but the plugin manages the proper operation of both systems - using a default latency of 64 samples but which is compensated by the digital audio workstation. In the main patch, the size of the audio block will always be 64 samples but it is still possible to use a larger or smaller block size in the abstractions and sub-patches using the object `[block~]`.
 
 #### Latency
 
