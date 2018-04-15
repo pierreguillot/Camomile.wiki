@@ -15,13 +15,22 @@ Work in progress. For the moment, please also refer to this issue: [How to creat
   * [Midi Out](#midi-out)
   * [Midi Only](#midi-only)
   * [Play Head](#play-head)
-* [Parameter](#parameter)
-  * [Definition](#parameters-definition)
-  * [Communication](#communication)
-* [Program](#program)
+* [Control](#control)
+  * [Parameters](#parameters)
+    * [Definition](#parameters-definition)
+    * [Usage](#parameters-usage)
+  * [Program](#programs)
+    * [Definition](#programs-definition)
+    * [Usage](#programs-usage)
+  * [Extra Data](#extra-data)
 * [Graphical Interface](#graphical-interface)
-* [Openpanel and Savepanel](#how-to-use-openpanel-and-savepanel)
-* [Save and load extra data]() with the state information of the plugin
+  * [Basic Interfaces](#)
+  * [Array](#)
+  * [Openpanel and Savepanel](#how-to-use-openpanel-and-savepanel)
+  * [Dynamic modification](#)
+* [Other](#)
+  * [Dynamic Reload](#)
+
 
 ---
 ### Audio
