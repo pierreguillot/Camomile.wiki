@@ -24,12 +24,12 @@ Work in progress. For the moment, please also refer to this issue: [How to creat
     * [Usage](#programs-usage)
     * [Extra Data](#extra-data)
 * [Graphical Interface](#graphical-interface)
-  * [Basic Interfaces](#)
-  * [Array](#)
-  * [Openpanel and Savepanel](#how-to-use-openpanel-and-savepanel)
-  * [Dynamic modification](#)
+  * [Basic Interfaces](#basic)
+  * [Array](#array-support)
+  * [Openpanel and Savepanel](#openpanel-and-savepanel-support)
+  * [Dynamic modification](#dynamic-modification)
 * [Other](#)
-  * [Dynamic Reload](#)
+  * [Dynamic Reload](#dynamic-Reload)
 
 
 ---
@@ -254,7 +254,11 @@ Here another example with a text object:
 
 ### Graphical Interface
 
-#### How to display and change the content an array:
+#### Basic
+
+...
+
+#### Array Support
 
 ![array-gui](https://user-images.githubusercontent.com/1409918/36544067-cba99a72-17e5-11e8-9c6b-48914765ecce.png)
 
@@ -267,7 +271,7 @@ If the user changes the content of the array by clicking on it, the plugin sends
 
 ![array-mec](https://user-images.githubusercontent.com/1409918/36544151-0c53af0e-17e6-11e8-97c1-95dae21c0d51.png)
 
-#### How to use openpanel and savepanel
+#### Openpanel and Savepanel Support
 
 From the patch, send the message `[openpanel(` or `[savepanel(` to the plugin via the object `[send camomile]`. The plugin will show a dialog window and once a file has been selected, it will send back a message containing the path of the file selected that can be received via respectively the objects `[receive openpanel]` and `[receive savepanel]`. In the message, you can use an optional argument to use a default path, for example `[openpanel ~/Desktop/(`. Here is an example: [patch](./.patches/Panel.pd).
 
@@ -284,13 +288,15 @@ A small patching trick can be used to route the path received depending on which
 
 <img width="146" alt="PanelSuspend" src="./.images/PanelSuspend.png">
 
-#### How to change the dynamically change the graphical interface:
+#### Dynamic modification
 
 After changing the size of the visible area the patch, you can notify the plugin to resize the graphical interface by sending the messages `[gui resize(` via the symbol **camomile**. The operation will also redraw all the content of the graphical interface. If you just want to redraw the graphical interface because the margins of the patch changes, the objects changed or whatever, you can use the `[gui redraw(` via the symbol **camomile**.
 
 Here is an example:
 
 ![ezgif com-optimizebam](https://user-images.githubusercontent.com/1409918/37530736-8e74122a-293a-11e8-85f0-1c5c6d68bdb8.gif)
+
+---
 
 ### Dynamic Reload
 
