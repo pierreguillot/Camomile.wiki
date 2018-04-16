@@ -241,7 +241,7 @@ Here an example that demonstrates how to save and load the content of a text obj
 
 **Important**:  Some digital audio workstations don't load the state information of the plugin if the plugin doesn't have any parameter. To ensure that the method will be called, you can create a dummy parameter (with the property `-auto false` if you don't want it to be automatable). Most of the time, the digital audio workstations will save the state information just after loading them, so you should avoid using mechanism that implies a delay.**
 
-It is possible to avoid this default operation by setting the entry `autopreset` to` false` (default is `autoprogram true`) in which case, if necessary, saving and reading parameter values ​​should be during the saving and reading of additional data.
+It is possible to avoid this default operation by setting the entry `autoprogram` to` false` (default is `autoprogram true`) in which case, if necessary, saving and reading parameter values ​​should be during the saving and reading of additional data.
 
 The VST2 and Audio Unit plugin formats support factory programs, integrated directly into the plugin. To create factory a program, add the entry `program` followed by the name of the program in the plugin properties file, for example` program Soft Distortion` or `program Hard Distortion`.The programs will appear within the station. At their selection, the index of the program selected is sent to the patch via the object `[receive program]`, programs are ordered from top to bottom starting by 1 like the parameters. When receiving this notification, it is possible for example to initialize the values of the parameters according to the method defined previously. Here is an example: [patch](./.patches/Program-Factory.pd).
 
