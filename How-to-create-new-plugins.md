@@ -1,4 +1,4 @@
-Work in progress. For the moment, please also refer to this issue: [How to create a plugin #73](https://github.com/pierreguillot/Camomile/issues/73).
+**Work in progress**: This part of the documentation is still in draft form but do not hesitate to ask questions and propose changes.
 
 ## Menu
 
