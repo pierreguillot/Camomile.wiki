@@ -291,3 +291,17 @@ After changing the size of the visible area the patch, you can notify the plugin
 Here is an example:
 
 ![ezgif com-optimizebam](https://user-images.githubusercontent.com/1409918/37530736-8e74122a-293a-11e8-85f0-1c5c6d68bdb8.gif)
+
+### Dynamic Reload
+
+The future version 1.0.4 will allow to dynamically reload the patch.
+
+As explained previously, some characteristics of the plugin can be changed after the the loading like the audio configurations supported, the parameters, etc. But as all these static characteristics are defined in the text file, nothing prevent to dynamically reload the patch. To do so, you only have to click on the fourth icon of the console (and now the console uses the icons set created by Gregor Cresnar because they are simple and pretty while mine were complicated and ugly).
+
+![reloadicon2](https://user-images.githubusercontent.com/1409918/37651888-ed08d81e-2c39-11e8-9c75-bb35994f505a.png)
+
+The patch can also be reloaded automatically each time you save it - each time the operating system assumes that the patch has been modified - by adding the entry `autoreload` to `true` in the text file.
+
+`autoreload true;`
+
+This feature can slow a bit the plugin so don't forget to set the value to `false` (or to remove the line) when you don't need it and especially when the plugin is ready to be released.
