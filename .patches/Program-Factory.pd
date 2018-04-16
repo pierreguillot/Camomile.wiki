@@ -1,0 +1,17 @@
+#N canvas 179 255 431 273 10;
+#X obj 19 40 receive program;
+#X text 19 12 Receives notification of the selection of a factory program
+, f 30;
+#X obj 19 61 sel 1 2;
+#X msg 19 82 param change 1 1 \, param set 1 23 \, param change 1 0
+, f 18;
+#X msg 38 125 param change 1 1 \, param set 1 12 \, param change 1
+0, f 18;
+#X obj 19 168 send camomile;
+#X text 167 86 Program 1 sets the parameter 1 to 23, f 20;
+#X text 167 128 Program 2 sets the parameter 1 to 12, f 20;
+#X connect 0 0 2 0;
+#X connect 2 0 3 0;
+#X connect 2 1 4 0;
+#X connect 3 0 5 0;
+#X connect 4 0 5 0;
