@@ -1,0 +1,24 @@
+#N canvas 498 423 450 300 10;
+#X obj 68 34 receive param;
+#X text 156 29 Receives all the parameters values, f 20;
+#X text 156 60 Selects the value of the first parameter, f 20;
+#X obj 68 66 route 1;
+#X obj 68 98 change;
+#X text 156 90 Filters redundant values, f 20;
+#X obj 68 130 dbtorms;
+#X text 156 124 Converts from decibels to linear amplitude, f 20;
+#X obj 68 171 pack f 20;
+#X obj 68 192 line~;
+#X obj 17 253 dac~ 1;
+#X obj 17 34 adc~ 1;
+#X obj 17 223 *~, f 9;
+#X text 156 164 Generates a linear ramp to control the volume, f 20
+;
+#X connect 0 0 3 0;
+#X connect 3 0 4 0;
+#X connect 4 0 6 0;
+#X connect 6 0 8 0;
+#X connect 8 0 9 0;
+#X connect 9 0 12 1;
+#X connect 11 0 12 0;
+#X connect 12 0 10 0;

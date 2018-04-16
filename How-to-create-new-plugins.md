@@ -15,14 +15,14 @@ Work in progress. For the moment, please also refer to this issue: [How to creat
   * [Midi Out](#midi-out)
   * [Midi Only](#midi-only)
   * [Play Head](#play-head)
-* [Control](#control)
+* [Controls](#controls)
   * [Parameters](#parameters)
     * [Definition](#parameters-definition)
-    * [Usage](#parameters-usage)
-  * [Program](#programs)
+    * [Usage](#usage-of-parameters)
+  * [Programs](#programs)
     * [Definition](#programs-definition)
     * [Usage](#programs-usage)
-  * [Extra Data](#extra-data)
+    * [Extra Data](#extra-data)
 * [Graphical Interface](#graphical-interface)
   * [Basic Interfaces](#)
   * [Array](#)
@@ -45,7 +45,9 @@ An audio bus is a channels configuration and corresponds to a number of input au
 
 For example, adding the entry `bus 2 2` enables the support for an audio channels configuration with two inputs associated to two outputs. In the patch, use the objects `[adc~]` and `[dac~]`with the standard syntax of arguments to receive and to send the audio signals.
 
+<p align="center">
 <img width="161" alt="Audio-Main-Bus" src="./.images/Audio-Main-Bus.png">
+</p>
 
 When no input channel is necessary, for a synthesizer for example, using the entry `bus 0 2` enables the support for an audio channels configuration with only two outputs. Or when only an input channel is necessary, for a volume unit meter for example,  using the entry `bus 1 0` enables the support for an audio channels configuration with only one output.
 
@@ -55,7 +57,9 @@ In theory, a plugin accepts any number of input audio channels and any number of
 
 The digital audio workstation controls the sample rate of the audio chain. When the sample rate changes, the plugin stops the audio processing, changes the internal sample rate of Pd and restarts the audio processing. If the processing requires adaptation to the sample rate, for example when using FFT, in the patch, use the audio start notification to retrieve the running sample rate in order to adapt the audio processing.
 
+<p align="center">
 <img width="121" alt="Audio-Sample-Rate" src="./.images/Audio-Sample-Rate.png">
+</p>
 
 #### Block Size
 
@@ -65,7 +69,9 @@ The digital audio workstation controls the size of the audio block, the number o
 
 Audio processing may involve latency, for example when using FFT, but digital audio workstations offer a system to compensate for this artifact. As this latency can change for many reason, for example when the sample rate has changed, since version 1.0.4, the plugin offers a dynamic system for notifying the digital audio workstation. Thus to warn the digital audio workstation that the latency involved in the audio processing has changed, send the message `[audio latency $1(` with `$1` replaced by the latency in samples to the plugin via the object `[send camomile]`.
 
+<p align="center">
 <img width="165" alt="Audio-Latency" src="./.images/Audio-Latency.png">
+</p>
 
 #### Tail Length
 
@@ -87,7 +93,9 @@ bus 1 0;
 
 In the patch, use the objects `[adc~]` and `[dac~]`with the standard syntax of arguments to receive and to send the audio signals. The channels' numbers of the side-chain follow the channels' numbers of the main.
 
+<p align="center">
 <img width="162" alt="Audio-Side-Chain" src="./.images/Audio-Side-chain.png">
+</p>
 
 In theory, a side-chain can correspond to any bus, but in practice, as for the main audio bus, the available configurations are restricted by the digital audio workstations. And keep in mind that even if side-chain processing is a common approach, all the digital audio workstations does not support this feature.
 
@@ -107,7 +115,9 @@ By default, the MIDI support is disabled to avoid handling unnecessary informati
 
 To support input MIDI events, the properties file of the plugin must contains the entry `midiin true` (default is `midiin false`). In the patch, use the MIDI objects `[notein]`, `[ctlin]`, `[bendin]`, `[touchin]`, `[polytouchin]`, `[pgmin]`, `[midiin]`, `[sysexin]` and `[midirealtimein]` with the standard syntax of arguments to receive MIDI events. The  MIDI port of the objects `[midiin]`, `[sysexin]` and `[midirealtimein]` doesn't seem to be supported by the digital audio workstation so their port numbers are always set to zero.
 
+<p align="center">
 <img width="584" alt="MIDI In Example" src="./.images/MIDI-In.png">
+</p>
 
 **Important**: The objects `[midiin]`, `[sysexin]` and `[midirealtimein]` have not been well tested yet. If you encounter any issue, feel free to report it.
 
@@ -115,7 +125,9 @@ To support input MIDI events, the properties file of the plugin must contains th
 
 To support output MIDI events, the properties file of the plugin must contains the entry `midiout true` (default is `midiout false`). In the patch, use the MIDI objects `[noteout]`, `[ctlout]`, `[bendout]`, `[touchout]`, `[polytouchout]`, `[pgmout]` and `[midiout]` with the standard syntax of arguments to send MIDI events. The  MIDI port of the object `[midiout]` doesn't seem to be supported by the digital audio workstation so the port number is always set to zero.
 
+<p align="center">
 <img width="427" alt="MIDI Out Example" src="./.images/MIDI-Out.png">
+</p>
 
 **Important**: The objects `[midiout]` has not been well tested yet. If you encounter any issue, feel free to report it.
 
@@ -127,7 +139,9 @@ If the plugin doesn't process any audio signal, the audio processing can be bypa
 
 To support play head information, the properties file of the plugin must contains the entry `playhead true` (default is `playhead false`). In the patch, use the object `[receive playhead]` to retrieve the play head information.
 
+<p align="center">
 <img width="488" alt="MIDI Play Head Example" src="./.images/MIDI-Playhead-1.png">
+</p>
 
 The object outputs lists of messages with different symbol selectors that can be used to route the information. At each DSP tick, each message is sent in this specific order:
 - `playing` followed by one number: `1` is the transport is currently looping and otherwise `0`.
@@ -140,15 +154,23 @@ The object outputs lists of messages with different symbol selectors that can be
 - `timesig` followed by two numbers: the time signature numerator and the time signature denumerator.
 - `position` followed by three numbers: the current play head position in units of quarter-notes from the start of the timeline, the current play head position in samples from the start of the timeline and the current play head position in seconds from the start of the timeline.
 
+<p align="center">
 <img width="443" alt="MIDI Play Head Example" src="./.images/MIDI-Playhead-2.png">
+</p>
 
 These information can be used to control the patch. For example, using the current play head position in units of quarter-notes with the time signature and the last bar information can be used to compute the play head position in the current bar that can trigger a MIDI note. Here is an example: [patch](./.patches/PlayHead.pd).
 
 ---
 
-### Parameter
+### Controls
 
-A parameter represents an aspect of the plugin engine with a number, such as the frequency of a ring modulation for example. Parameters are used to record and play automations, save and recall presets, and so on. Thus, the parameters are part of the protocol that allows digital audio workstations to control the plugin engine. The use of the parameters first requires defining them and then creating the communication system in the patch to interact with the digital audio workstations via the plugin.
+This section covers the various methods to control the data related to the plugin status. These methods include the management of parameters, the data that can be modified in real time, and programs, the presets grouping the status of several parameters as well as additional meta-data.
+
+#### Parameters
+
+A parameter represents an aspect of the plugin engine with a number, such as the frequency of a ring modulation for example. Parameters are used to record and play automations, save and recall presets, and so on. Thus, the parameters are part of the protocol that allows digital audio workstations to control the plugin engine in a real time context.
+
+The use of the parameters first requires defining them and then creating the communication system in the patch to interact with the digital audio workstations via the plugin.
 
 #### Parameters Definition
 
@@ -190,13 +212,27 @@ And here is the resulting interface in the digital audio workstation with the de
 <img width="433" alt="Parameter Representation" src="./.images/Parameter-1.png">
 </p>
 
-#### Communication
+#### Usage of parameters
 
-<img width="584" alt="MIDI In Example" src="">
+At each DSP tick, the plugin sends the current values of all parameters. In the patch, use the `[receive param]` object to retrieve these values as two-item lists that contain the index of the parameter followed by its value. So to select the value of a particular parameter, use the `[route]` object with the index of the argument parameter, for example use `[route 1]` to select the value of the first parameter. Parameter indices start at 1 and lists are sent in ascending order. The set of values are sent each time, ie all 64 samples, even if the digital audio workstation has not changed them. Thus, to avoid repeated and unnecessary calculations, most uses require filtering the redundant values with the `[change]` object. The values sent are not normalized and cover the same ranges of values as those defined in their definitions. Finally, since the values ​​of the parameters are used in real time, if they directly control or modify audio signals, pay attention to their changes does not generate audio glitches or crackles. Here is an example: [patch](./.patches/Parameter-Receive.pd).
+
+<p align="center">
+<img width="273" alt="Parameter Receive" src="./.images/Parameter-2.png">
+</p>
+
+It is also possible to change the parameter values from the patch and to notify the digital audio workstation. First, to notify the digital audio workstation that a parameter is going to be changed, send the message `[param change $1 1(` via the object `[send camomile]` with `$1` the parameter index For example, `[param changes 2 1(`, notifies the digital audio workstation that the second parameter will change. Subsequently, to set a new value, send the message `[param set $1 $2(` via the object `[send camomile]` with `$1` to the parameter index and `$2` to the new value. For example `[param set 2 34.5(`, gives the value 34.5 to the second parameter. The values of the parameters must be sent on the same value ranges as those used for their definitions. Finally, to notify the digital audio workstation that the change of a parameter is complete, send the message `[param change $1 0 (` via the object `send camomile` with `$1` the parameter index to For example, `[param changes 2 0(`, notifies the DAW that the second parameter is no longer changed. It is possible to modify the value of a parameter several times and over a greater or lesser period of time before notifying the digital audio workstation that the value changes have been completed. This prevents the digital audio workstation from overwriting the values with its own automations and presets. Here is an example: [patch](./.patches/Parameter-Send.pd).
+
+<p align="center">
+<img width="248" alt="Parameter Receive" src="./.images/Parameter-3.png">
+</p>
+
+Changing the parameter values from the patch is essentially useful when using dedicated graphical interfaces. Refer to this [section](#graphical-interface) to understand how to set up this mechanism.
 
 ---
 
-### How to use openpanel and savepanel
+### Graphical Interface
+
+#### How to use openpanel and savepanel
 
 From the patch, send the message `[openpanel(` or `[savepanel(` to the plugin via the object `[send camomile]`. The plugin will show a dialog window and once a file has been selected, it will send back a message containing the path of the file selected that can be received via respectively the objects `[receive openpanel]` and `[receive savepanel]`. In the message, you can use an optional argument to use a default path, for example `[openpanel ~/Desktop/(`. Here is an example: [patch](./.patches/Panel.pd).
 
