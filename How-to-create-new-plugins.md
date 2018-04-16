@@ -17,12 +17,7 @@ Work in progress. For the moment, please also refer to this issue: [How to creat
   * [Play Head](#play-head)
 * [Controls](#controls)
   * [Parameters](#parameters)
-    * [Definition](#parameters-definition)
-    * [Usage](#usage-of-parameters)
   * [Programs](#programs)
-    * [Definition](#programs-definition)
-    * [Usage](#programs-usage)
-    * [Extra Data](#extra-data)
 * [Graphical Interface](#graphical-interface)
   * [Basic Interfaces](#basic)
   * [Array](#array-support)
@@ -172,8 +167,6 @@ A parameter represents an aspect of the plugin engine with a number, such as the
 
 The use of the parameters first requires defining them and then creating the communication system in the patch to interact with the digital audio workstations via the plugin.
 
-##### Parameters Definition
-
 Each new `param` entry in the plugin properties file adds a new parameter to the plugin. The only essential properties of the parameters are their indices defined according to their order of creation which depends on the reading of the property file from top to bottom:
 
 ```
@@ -212,15 +205,13 @@ And here is the resulting interface in the digital audio workstation with the de
 <img width="433" alt="Parameter Representation" src="./.images/Parameter-1.png">
 </p>
 
-##### Usage of parameters
-
-At each DSP tick, the plugin sends the current values of all parameters. In the patch, use the `[receive param]` object to retrieve these values as two-item lists that contain the index of the parameter followed by its value. So to select the value of a particular parameter, use the `[route]` object with the index of the argument parameter, for example use `[route 1]` to select the value of the first parameter. Parameter indices start at 1 and lists are sent in ascending order. The set of values are sent each time, ie all 64 samples, even if the digital audio workstation has not changed them. Thus, to avoid repeated and unnecessary calculations, most uses require filtering the redundant values with the `[change]` object. The values sent are not normalized and cover the same ranges of values as those defined in their definitions. Finally, since the values ​​of the parameters are used in real time, if they directly control or modify audio signals, pay attention to their changes does not generate audio glitches or crackles. Here is an example: [patch](./.patches/Parameter-Receive.pd).
+At each DSP tick, the plugin sends the current values of all parameters. In the patch, use the object `[receive param]` to retrieve these values as two-item lists that contain the index of the parameter followed by its value. So to select the value of a particular parameter, use the object `[route]` with the index of the argument parameter, for example use `[route 1]` to select the value of the first parameter. Parameter indices start at 1 and lists are sent in ascending order. The set of values are sent each time, ie all 64 samples, even if the digital audio workstation has not changed them. Thus, to avoid repeated and unnecessary calculations, most uses require filtering the redundant values with the object `[change]`. The values sent are not normalized and cover the same ranges of values as those defined in their definitions. Finally, since the values ​​of the parameters are used in real time, if they directly control or modify audio signals, pay attention to their changes does not generate audio glitches or crackles. Here is an example: [patch](./.patches/Parameter-Receive.pd).
 
 <p align="center">
 <img width="273" alt="Parameter Receive" src="./.images/Parameter-2.png">
 </p>
 
-It is also possible to change the parameter values from the patch and to notify the digital audio workstation. First, to notify the digital audio workstation that a parameter is going to be changed, send the message `[param change $1 1(` via the object `[send camomile]` with `$1` the parameter index For example, `[param changes 2 1(`, notifies the digital audio workstation that the second parameter will change. Subsequently, to set a new value, send the message `[param set $1 $2(` via the object `[send camomile]` with `$1` to the parameter index and `$2` to the new value. For example `[param set 2 34.5(`, gives the value 34.5 to the second parameter. The values of the parameters must be sent on the same value ranges as those used for their definitions. Finally, to notify the digital audio workstation that the change of a parameter is complete, send the message `[param change $1 0 (` via the object `send camomile` with `$1` the parameter index to For example, `[param changes 2 0(`, notifies the DAW that the second parameter is no longer changed. It is possible to modify the value of a parameter several times and over a greater or lesser period of time before notifying the digital audio workstation that the value changes have been completed. This prevents the digital audio workstation from overwriting the values with its own automations and presets. Here is an example: [patch](./.patches/Parameter-Send.pd).
+It is also possible to change the parameter values from the patch and to notify the digital audio workstation. First, to notify the digital audio workstation that a parameter is going to be changed, send the message `[param change $1 1(` via the object `[send camomile]` with `$1` the parameter index For example, `[param changes 2 1(`, notifies the digital audio workstation that the second parameter will change. Subsequently, to set a new value, send the message `[param set $1 $2(` via the object `[send camomile]` with `$1` to the parameter index and `$2` to the new value. For example `[param set 2 34.5(`, gives the value 34.5 to the second parameter. The values of the parameters must be sent on the same value ranges as those used for their definitions. Finally, to notify the digital audio workstation that the change of a parameter is complete, send the message `[param change $1 0 (` via the object `send camomile` with `$1` the parameter index to For example, `[param changes 2 0(`, notifies the digital audio workstation that the second parameter is no longer changed. It is possible to modify the value of a parameter several times and over a greater or lesser period of time before notifying the digital audio workstation that the value changes have been completed. This prevents the digital audio workstation from overwriting the values with its own automations and presets. Here is an example: [patch](./.patches/Parameter-Send.pd).
 
 <p align="center">
 <img width="248" alt="Parameter Receive" src="./.images/Parameter-3.png">
@@ -230,25 +221,27 @@ Changing the parameter values from the patch is essentially useful when using de
 
 #### Programs
 
-##### Extra Data
+Most digital audio workstations offer the ability to save plugin states in the form of presets, called programs, which can then be reloaded. The various plugin formats offer methods allowing the plugin on the one hand, to save in a file all the data necessary for the recall of a state and on the other hand, to recover this data from a file . These methods are usually also used when recording and opening a project. Basically, the plugin automatically saves the current value of each parameter when writing the file and retrieves these values ​​when reading the file. It is also possible to save and read additional data that can not be represented by parameters such as the contents of an audio buffer for example or simply text.
 
-When saving its state information, the plugin sends a bang to the patch via the object `[receive save]`. The patch can use this notification to send back data that should be saved to the plugin. Use the message `[save(` followed by arguments via the object `[send camomile]`. Several messages `[save(` can be used to save a list of distinct data.
+When saving a program, the plugin sends a message `bang` to the patch via the object `[receive save]`. When receiving this notification in the patch, send a list starting with the symbol `[save ...(`  to the object `[send camomile]` to save the arguments of the list as additional data in the program. Several lists can be sent to save distinct data. When loading a program, the plugin sends back the additional data as lists of messages via the object `[receive load]`. If several messages have been saved within the program, all these messages will be returned successively in the same order. Here is an example:
 
-Here a simple example that demonstrate how the plugin can save the content of two arrays with the plugin state information:
+Here an example that demonstrates how to save and load the content of two arrays within a program ([patch](./.patches/Program-Array.pd)):
 
-![Save](https://user-images.githubusercontent.com/1409918/36374817-04676c16-156d-11e8-9eef-1c7c8ab1ff86.png)
+<p align="center">
+<img width="356" alt="Parameter Receive" src="./.images/Program-1.png">
+</p>
 
-When loading a state, the plugin sends back the messages via the symbol `load`. If several messages have been saved with the state, all these messages will be sent back in the same order.
+Here an example that demonstrates how to save and load the content of a text object within a program ([patch](./.patches/Program-Text.pd)):
 
-Here a simple example that demonstrate how the plugin can set the content of two arrays with the plugin state information:
+<p align="center">
+<img width="335" alt="Parameter Receive" src="./.images/Program-2.png">
+</p>
 
-![Load](https://user-images.githubusercontent.com/1409918/36374834-14890398-156d-11e8-8467-0763ab7ed7ff.png)
+**Important**:  Some digital audio workstations don't load the state information of the plugin if the plugin doesn't have any parameter. To ensure that the method will be called, you can create a dummy parameter (with the property `-auto false` if you don't want it to be automatable). Most of the time, the digital audio workstations will save the state information just after loading them, so you should avoid using mechanism that implies a delay.**
 
-**Important**:  Some DAW don't load the state information of the plugin if the plugin doesn't have any parameter. To ensure that the method will be called, you can create a dummy parameter (with the property `-auto false` if you don't want it to be automatable). Most of the time, the DAW will save the state information just after loading them, so you should avoid using mechanism that implies a delay.**
+It is possible to avoid this default operation by setting the entry `autopreset` to` false` (default is `autoprogram true`) in which case, if necessary, saving and reading parameter values ​​should be during the saving and reading of additional data.
 
-Here another example with a text object:
-
-![Text](https://user-images.githubusercontent.com/1409918/36414285-0fb938fa-1622-11e8-9223-3814777be145.png)
+With VST2 and Audio Unit plugin formats, you can use factory programs...
 
 ---
 
