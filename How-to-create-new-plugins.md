@@ -225,7 +225,7 @@ Changing the parameter values from the patch is essentially useful when using de
 
 Most digital audio workstations offer the ability to save plugin states in the form of presets, called programs, which can then be reloaded. The various plugin formats offer methods allowing the plugin on the one hand, to save in a file all the data necessary for the recall of a state and on the other hand, to recover this data from a file . These methods are usually also used when recording and opening a project. Basically, the plugin automatically saves the current value of each parameter when writing the file and retrieves these values ​​when reading the file. It is also possible to save and read additional data that can not be represented by parameters such as the contents of an audio buffer for example or simply text.
 
-When saving a program, the plugin sends a message `bang` to the patch via the object `[receive save]`. When receiving this notification in the patch, send a list starting with the symbol `[save ...(`  to the object `[send camomile]` to save the arguments of the list as additional data in the program. Several lists can be sent to save distinct data. When loading a program, the plugin sends back the additional data as lists of messages via the object `[receive load]`. If several messages have been saved within the program, all these messages will be returned successively in the same order. Here is an example:
+When saving a program, the plugin sends a message `bang` to the patch via the object `[receive save]`. When receiving this notification in the patch, send a list starting with the symbol `[save ...(`  to the object `[send camomile]` to save the arguments of the list as additional data in the program. Several lists can be sent to save distinct data. When loading a program, the plugin sends back the additional data as lists of messages via the object `[receive load]`. If several messages have been saved within the program, all these messages will be returned successively in the same order.
 
 Here an example that demonstrates how to save and load the content of two arrays within a program ([patch](./.patches/Program-Array.pd)):
 
@@ -239,9 +239,13 @@ Here an example that demonstrates how to save and load the content of a text obj
 <img width="335" alt="Parameter Receive" src="./.images/Program-2.png">
 </p>
 
-**Important**:  Some digital audio workstations don't load the state information of the plugin if the plugin doesn't have any parameter. To ensure that the method will be called, you can create a dummy parameter (with the property `-auto false` if you don't want it to be automatable). Most of the time, the digital audio workstations will save the state information just after loading them, so you should avoid using mechanism that implies a delay.**
+When the internal state of your plugin has changed, you have to notify the host - otherwise the host could possibly avoid the saving operation considering that the plugin seems unchanged - by sending the message `[updated(` via the object `[send camomile]`. Here is an example: ([patch](./.patches/Program-Notify.pd)).
 
-It is possible to avoid this default operation by setting the entry `autoprogram` to` false` (default is `autoprogram true`) in which case, if necessary, saving and reading parameter values ​​should be during the saving and reading of additional data.
+<p align="center">
+<img width="461" alt="Parameter Receive" src="./.images/Program-4.png">
+</p>
+
+It is possible to ignore the saving of the parameters within a program by setting the entry `autoprogram` to` false` (default is `autoprogram true`). In this case, if necessary, saving and reading parameters' values ​​should be done manually during the saving and reading of additional data.
 
 The VST2 and Audio Unit plugin formats support factory programs, integrated directly into the plugin. To create factory a program, add the entry `program` followed by the name of the program in the plugin properties file, for example` program Soft Distortion` or `program Hard Distortion`.The programs will appear within the station. At their selection, the index of the program selected is sent to the patch via the object `[receive program]`, programs are ordered from top to bottom starting by 1 like the parameters. When receiving this notification, it is possible for example to initialize the values of the parameters according to the method defined previously. Here is an example: [patch](./.patches/Program-Factory.pd).
 
