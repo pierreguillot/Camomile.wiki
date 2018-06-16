@@ -1,2 +1,5 @@
 - [Pierre Guillot's demos and tutorials on Vimeo](https://vimeo.com/album/4639971)
 - [Camomile patches on patchstorage](https://patchstorage.com/)
+- [SH-101 based midi sequencer for Camomile](https://github.com/tsointsoin/MidiSeq-Camomile)
+- [Paper: JIM2018 - Camomile, enjeux et développements d’un plugiciel audio embarquant Pure Data](https://hal.archives-ouvertes.fr/hal-01791392/document)
+- [Paper: LAC2018 - Camomile: Creating audio plugins with Pure Data](https://lac.linuxaudio.org/2018/pdf/44-paper.pdf)
