@@ -8,6 +8,7 @@
   * [Block Size](#block-size)
   * [Latency](#latency)
   * [Tail Length](#tail-length)
+  * [Bypass](#bypass)
   * [Side-Chain](#side-chain)
   * [Multichannel](#multichannel)
 * [Midi](#midi)
@@ -75,6 +76,30 @@ Audio processing may involve latency, for example when using FFT, but digital au
 Audio processing may also involve an audio tail which should be taken into account by the digital audio workstations, for example when using delay lines. To define the audio tail length the plugin, use the entry `taillength` followed by the length in seconds in the properties file of the plugin. For example, if the tail length is 12.5 seconds, then add `taillength 12.5`.
 
 **Important**: Digital audio workstations do not support dynamic change of tail length. So always prefer a very long tail length that will suit all your needs.
+
+#### Bypass
+
+Users can bypass a plugin to preserve the incoming audio signals and the MIDI events. By default, the plugin manages this functionality and since the VST3 format, a default [parameter](#parameters) is used to do so. When a plugin is bypassed, the DSP method of Pd is avoid and the incoming signals are preserved and the MIDI events are not consumed. But if the patch implies latency, bypassing the plugin will creates artifacts such as pre-echoes or time-shifting. Moreover, one could want to cross-fade the signals to avoid glitches and crackles for examples. Thus, since v1.0.6, Camomile offers to override the bypass parameter to manually control the bypass mechanism within the patch.
+
+To override the default bypass parameter, set entry `autobypass` to `false` in the properties file of the plugin (`autobypass false`) and create manually new bypass parameter with the name `Bypass` or `bypass`, for example: `param -name Bypass -list Off/On` (see the [parameter](#parameters) section for further information).
+
+In the patch, you can receive the bypass state by using the index of the parameter. Here is an example: [patch](./.patches/Audio-Bypass.pd).
+
+<p align="center">
+<img width="297" alt="Audio-Bypass" src="./.images/Audio-Bypass-1.png">
+</p>
+
+In this example, the manual bypass is used to make-up the latency of the plugin and to avoid from crackles: [patch](./.patches/Audio-Bypass.pd).
+
+<p align="center">
+<img width="591" alt="Audio-Bypass" src="./.images/Audio-Bypass-2.png">
+</p>
+
+At last, to avoid unnecessary computation, the sub-patches and abstractions can be switched off using the object `[block~]`. If you use one or the two previous mechanisms to switch between the wet and dry signals and to make-up the latency, they must still be active. So in the previous example, in the `Effect` sub-patch, you can use: [patch](./.patches/Audio-Bypass.pd).
+
+<p align="center">
+<img width="190" alt="Audio-Bypass" src="./.images/Audio-Bypass-3.png">
+</p>
 
 #### Side-Chain
 
