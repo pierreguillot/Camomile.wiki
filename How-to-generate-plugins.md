@@ -20,6 +20,7 @@ By default, the script generates the plugins (in all the formats) for all the ex
  - `-d PATH_TO_A_DIRECTORY_CONTAINING_SEVERAL_PLUGIN_FOLDERS` to generate all the plugin from a directory. For example `./camomile -d ./MyExamples` generates all the plugins located in the subfolder MyExamples.
  - `-o OUTPUT_PATH` to specify the output folder. For example `./camomile -o ./MyPlugins` outputs the plugins in the subfolder MyPlugins. You can also combine with one of the previous option. For example `./camomile -f ./Examples/Bulgroz -o ./MyBulgrozOutputFolder`.
  
+To display informations use the help command: `./camomile help`.
 
 ### Manual (all operating system)
 
