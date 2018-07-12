@@ -7,7 +7,7 @@ The Camomile plugins are a set of meta plugins. It means that the plugins of the
 ---
 The distribution contains a set of folders that can be used to generate plugins. This tutorial presents how to generate these examples but the approach will be the same for the plugins that you'll create. 
 
-### Using the automatic script (Linux and MacOS)
+### Using the automatic script (since v1.0.6 for Linux and MacOS)
 
 From the terminal application, run the **camomile** script located in distribution folder:
 ```
