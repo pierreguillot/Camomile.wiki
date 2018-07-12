@@ -5,7 +5,25 @@ The Camomile plugins are a set of meta plugins. It means that the plugins of the
 <\p>
 
 ---
-The distribution contains a set of folders that can be used to generate plugins. This tutorial presents how to generate these examples but the approach will be the same for the plugins that you'll create. MacOS users can also watch this [tutorial](https://vimeo.com/253586694). 
+The distribution contains a set of folders that can be used to generate plugins. This tutorial presents how to generate these examples but the approach will be the same for the plugins that you'll create. 
+
+### Using the automatic script (Linux and MacOS)
+
+From the terminal application, run the **camomile** script located in distribution folder:
+```
+cd PATH_TO_THE_CAMOMILE_FOLDER
+./camomile
+```
+By default, the script generates the plugins (in all the formats) for all the examples located in the Examples subfolder. So if you add a new plugin folder in the Examples subfolder, it will be generated. You can also use the facultative options:
+
+ - `-f PATH_TO_A_PLUGIN_FOLDER` to generate a specific plugin. For example `./camomile -f ./Examples/Bulgroz` generates the Bulgroz plugin only.
+ - `-d PATH_TO_A_DIRECTORY_CONTAINING_SEVERAL_PLUGIN_FOLDERS` to generate all the plugin from a directory. For example `./camomile -d ./MyExamples` generates all the plugins located in the subfolder MyExamples.
+ - `-o OUTPUT_PATH` to specify the output folder. For example `./camomile -o ./MyPlugins` outputs the plugins in the subfolder MyPlugins. You can also combine with one of the previous option. For example `./camomile -f ./Examples/Bulgroz -o ./MyBulgrozOutputFolder`.
+ 
+
+### Manual (all operating system)
+
+MacOS users can also watch this [tutorial](https://vimeo.com/253586694). 
 
 1. Open the *Examples* folder in the distribution. Each folder owns the patches and the informations of a plugin.
 ![tutorial 1 1](https://user-images.githubusercontent.com/1409918/34619848-d9a3926c-f243-11e7-8412-8a01e9fb2e8c.png)
