@@ -246,6 +246,8 @@ It is also possible to change the parameter values from the patch and to notify 
 
 Changing the parameter values from the patch is essentially useful when using dedicated graphical interfaces. Refer to this [section](#graphical-interface) to understand how to set up this mechanism.
 
+A better way to manage large number of parameter is explained in this [issue](https://github.com/pierreguillot/Camomile/issues/121#issuecomment-404784189).
+
 #### Programs
 
 Most digital audio workstations offer the ability to save plugin states in the form of presets, called programs, which can then be reloaded. The various plugin formats offer methods allowing the plugin on the one hand, to save in a file all the data necessary for the recall of a state and on the other hand, to recover this data from a file . These methods are usually also used when recording and opening a project. Basically, the plugin automatically saves the current value of each parameter when writing the file and retrieves these values ​​when reading the file. It is also possible to save and read additional data that can not be represented by parameters such as the contents of an audio buffer for example or simply text.
