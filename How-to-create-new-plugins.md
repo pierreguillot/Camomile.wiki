@@ -206,7 +206,7 @@ param;
 By default, a parameter is just a value between `0` and` 1`. A set of optional arguments can be used after the `param` entry to define several aspects of their properties using options.  
 A dash `-`  with a name allows to define an option. The options are:
 
-- `name` followed by a string of characters defines the name, for example `-name Frequency `.
+- `name` followed by a string of characters defines the name, for example `-name Frequency `. May contain spaces and special characters other than minus (`-`).
 - `label` followed by a string of characters defines the label, for example `-name Hertz`.
 - `min` followed by a number defines the minimum value, for example `-min 20` (the default is `-min 0`).
 - `max` followed by a number defines the maximum value, for example `-max 44100` (the default is `-max 1`).
@@ -214,7 +214,7 @@ A dash `-`  with a name allows to define an option. The options are:
 - `nsteps` followed by a number defines the number of step between the minimum and the maximum values, for example a switch has two steps `-nsteps 2` (the default is `-nsteps 0` for continuous values).
 - `auto` followed by a boolean value defines if the parameter is automatable, for example `-auto false`, (the default is `-auto true`).
 - `meta` followed by a boolean value defines  if the parameter is meta-parameter (if it controls other parameters), for example `-meta true`, (the default is `-meta false`).
-- `list` followed by a list of strings of characters enable the list mode of the parameter. The graphical interface no longer displays number but the elements of the list depending on the current value of the parameter. With the list mode, the minimum value is zero, the maximum value is the number of elements in the list minus one and the number of steps is the number of elements in the list (thus these options are no more supported). The elements of the list are separated by slash `/`, for example `-list Triangular/Sawtooth/Square`.
+- `list` followed by a list of strings of characters enable the list mode of the parameter. The graphical interface no longer displays number but the elements of the list depending on the current value of the parameter. With the list mode, the minimum value is zero, the maximum value is the number of elements in the list minus one and the number of steps is the number of elements in the list (thus these options are no more supported). The elements of the list are separated by slash `/`, for example `-list Triangular/Sawtooth/Square`. Elements may contain spaces, but not the minus character (`-`). The element names are purely for usability, and the index (starting from 0) of the selected option is the value which will be stored and sent to your patch.
 
 Here are examples of parameters definition:
 
@@ -247,6 +247,14 @@ It is also possible to change the parameter values from the patch and to notify 
 Changing the parameter values from the patch is essentially useful when using dedicated graphical interfaces. Refer to this [section](#graphical-interface) to understand how to set up this mechanism.
 
 A better way to manage large number of parameter is explained in this [issue](https://github.com/pierreguillot/Camomile/issues/121#issuecomment-404784189).
+
+A set of objects to help manage parameters are included with the example plugins: `[param.change]`, `[param.set]` and `[param.get]`. To use them in your patch, copy the corresponding files from an example plugin to your plugin folder. `[param.change]` has no inlets or outlets and manages parameter communication between the patch and camomile. You only need to make one of these per plugin.
+
+`[param.set param-index recieve-ID]` takes up to two arguments: the index number of the parameter (required), and a receive ID to listen on (optional). Sending a value to this object’s inlet, or to the receive ID registered as the second argument, updates the parameter’s value.
+
+`[param.get param-index recieve-ID]` takes up to two arguments: the index number of the parameter (required), and a send ID (optional). When the specified parameter is changed, the new value is sent out of this object’s outlet, and also to the optional send ID registered as the second argument.
+
+Bear in mind that using these objects to interface between UI elements and your DSP code will only work when the plugin is loaded into a DAW, as it relies on Camomile sending parameter values on every DSP tick.
 
 #### Programs
 
