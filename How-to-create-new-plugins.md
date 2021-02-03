@@ -33,21 +33,21 @@
 ---
 ### Audio
 
-The use of audio only requires to define the supported configuration of audio channels. However, many options and properties can be implemented and used to adapt the audio processing to the audio context and to offer more flexibility.
+The use of audio-only requires to define the supported configuration of audio channels. However, many options and properties can be implemented and used to adapt the audio processing to the audio context and to offer more flexibility.
 
 **Important**: The plugin should not be [MIDI only](#midi-only). Ensure that the entry `midionly` is not defined or false (`midionly false`).
 
 ##### Main Audio Bus
 
-An audio bus is a channels configuration and corresponds to a number of input audio channels associated to a number of output audio channels. To support an audio bus, add the entry `bus` followed by the number of input audio channels and the number of output audio channels in the properties file of the plugin.  
+An audio bus is a channel's configuration and corresponds to a number of input audio channels associated with a number of output audio channels. To support an audio bus, add the entry `bus` followed by the number of input audio channels and the number of output audio channels in the properties file of the plugin.  
 
-For example, adding the entry `bus 2 2` enables the support for an audio channels configuration with two inputs associated to two outputs. In the patch, use the objects `[adc~]` and `[dac~]`with the standard syntax of arguments to receive and to send the audio signals.
+For example, adding the entry `bus 2 2` enables the support for an audio channels configuration with two inputs associated with two outputs. In the patch, use the objects `[adc~]` and `[dac~]`with the standard syntax of arguments to receive and to send the audio signals.
 
 <p align="center">
 <img width="161" alt="Audio-Main-Bus" src="./.images/Audio-Main-Bus.png">
 </p>
 
-When no input channel is necessary, for a synthesizer for example, using the entry `bus 0 2` enables the support for an audio channels configuration with only two outputs. Or when only an input channel is necessary, for a volume unit meter for example,  using the entry `bus 1 0` enables the support for an audio channels configuration with only one output.
+When no input channel is necessary, for a synthesizer, for example, using the entry `bus 0 2` enables the support for an audio channels configuration with only two outputs. Or when only an input channel is necessary, for a volume unit meter, for example,  using the entry `bus 1 0` enables the support for an audio channels configuration with only one output.
 
 In theory, a plugin accepts any number of input audio channels and any number of output audio channels, but in practice, most of the digital audio workstations highly restrict the possible configurations. Refer to the documentation of your digital audio workstation to see what are the available configurations.
 
@@ -65,7 +65,7 @@ The digital audio workstation controls the size of the audio block, the number o
 
 #### Latency
 
-Audio processing may involve latency, for example when using FFT, but digital audio workstations offer a system to compensate for this artifact. As this latency can change for many reason, for example when the sample rate has changed, since version 1.0.4, the plugin offers a dynamic system for notifying the digital audio workstation. Thus to warn the digital audio workstation that the latency involved in the audio processing has changed, send the message `[audio latency $1(` with `$1` replaced by the latency in samples to the plugin via the object `[send camomile]`.
+Audio processing may involve latency, for example when using FFT, but digital audio workstations offer a system to compensate for this artefact. As this latency can change for many reasons, for example when the sample rate has changed, since version 1.0.4, the plugin offers a dynamic system for notifying the digital audio workstation. Thus to warn the digital audio workstation that the latency involved in the audio processing has changed, send the message `[audio latency $1(` with `$1` replaced by the latency in samples to the plugin via the object `[send camomile]`.
 
 <p align="center">
 <img width="165" alt="Audio-Latency" src="./.images/Audio-Latency.png">
@@ -75,11 +75,11 @@ Audio processing may involve latency, for example when using FFT, but digital au
 
 Audio processing may also involve an audio tail which should be taken into account by the digital audio workstations, for example when using delay lines. To define the audio tail length the plugin, use the entry `taillength` followed by the length in seconds in the properties file of the plugin. For example, if the tail length is 12.5 seconds, then add `taillength 12.5`.
 
-**Important**: Digital audio workstations do not support dynamic change of tail length. So always prefer a very long tail length that will suit all your needs.
+**Important**: Digital audio workstations do not support dynamic changes of tail length. So always prefer a very long tail length that will suit all your needs.
 
 #### Bypass
 
-Users can bypass a plugin to preserve the incoming audio signals and the MIDI events. By default, the plugin manages this functionality and since the VST3 format, a default [parameter](#parameters) is used to do so. When a plugin is bypassed, the DSP method of Pd is avoid and the incoming signals are preserved and the MIDI events are not consumed. But if the patch implies latency, bypassing the plugin will creates artifacts such as pre-echoes or time-shifting. Moreover, one could want to cross-fade the signals to avoid glitches and crackles for examples. Thus, since v1.0.6, Camomile offers to override the bypass parameter to manually control the bypass mechanism within the patch.
+Users can bypass a plugin to preserve the incoming audio signals and MIDI events. By default, the plugin manages this functionality and since the VST3 format, a default [parameter](#parameters) is used to do so. When a plugin is bypassed, the DSP method of Pd is avoided and the incoming signals are preserved and the MIDI events are not consumed. But if the patch implies latency, bypassing the plugin will create artefacts such as pre-echoes or time-shifting. Moreover, one could want to cross-fade the signals to avoid glitches and crackles for examples. Thus, since v1.0.6, Camomile offers to override the bypass parameter to manually control the bypass mechanism within the patch.
 
 To override the default bypass parameter, set entry `autobypass` to `false` in the properties file of the plugin (`autobypass false`) and create manually new bypass parameter with the name `Bypass` or `bypass`, for example: `param -name Bypass -list Off/On` (see the [parameter](#parameters) section for further information).
 
@@ -105,7 +105,7 @@ At last, to avoid unnecessary computation, the sub-patches and abstractions can 
 
 **This feature is still experimental and the operation differs between plugin formats. Maybe the approach will change in the future to ensure more consistency.**
 
-Some digital audio workstations also support an extra audio bus for side-chain processing. A side-chain corresponds to one or more extra channels that can be fed by an external input like another track. For example, a compressor with a side-chain input controls gain from main input to output based on the level of the signal at the side-chain input. To support an extra audio bus for side-chain processing, add a second entry `bus` followed by the number of input audio channels and the number of output audio channels required by the side-chain in the properties file of the plugin.
+Some digital audio workstations also support an extra audio bus for side-chain processing. A side-chain corresponds to one or more extra channels that can be fed by an external input like another track. For example, a compressor with a side-chain input controls the gain from main input to output based on the level of the signal at the side-chain input. To support an extra audio bus for side-chain processing, add a second entry `bus` followed by the number of input audio channels and the number of output audio channels required by the side-chain in the properties file of the plugin.
 
 For example, the support for the main bus defined by two input channels with two output channels and a side-chain defined by one input channel with zero output channel required to add:
 ```
@@ -135,7 +135,7 @@ By default, the MIDI support is disabled to avoid handling unnecessary informati
 
 #### MIDI In
 
-To support input MIDI events, the properties file of the plugin must contains the entry `midiin true` (default is `midiin false`). In the patch, use the MIDI objects `[notein]`, `[ctlin]`, `[bendin]`, `[touchin]`, `[polytouchin]`, `[pgmin]`, `[midiin]`, `[sysexin]` and `[midirealtimein]` with the standard syntax of arguments to receive MIDI events. The  MIDI port of the objects `[midiin]`, `[sysexin]` and `[midirealtimein]` doesn't seem to be supported by the digital audio workstation so their port numbers are always set to zero.
+To support input MIDI events, the properties file of the plugin must contain the entry `midiin true` (default is `midiin false`). In the patch, use the MIDI objects `[notein]`, `[ctlin]`, `[bendin]`, `[touchin]`, `[polytouchin]`, `[pgmin]`, `[midiin]`, `[sysexin]` and `[midirealtimein]` with the standard syntax of arguments to receive MIDI events. The  MIDI port of the objects `[midiin]`, `[sysexin]` and `[midirealtimein]` doesn't seem to be supported by the digital audio workstation so their port numbers are always set to zero.
 
 <p align="center">
 <img width="584" alt="MIDI In Example" src="./.images/MIDI-In.png">
@@ -145,7 +145,7 @@ To support input MIDI events, the properties file of the plugin must contains th
 
 #### MIDI Out
 
-To support output MIDI events, the properties file of the plugin must contains the entry `midiout true` (default is `midiout false`). In the patch, use the MIDI objects `[noteout]`, `[ctlout]`, `[bendout]`, `[touchout]`, `[polytouchout]`, `[pgmout]` and `[midiout]` with the standard syntax of arguments to send MIDI events. The  MIDI port of the object `[midiout]` doesn't seem to be supported by the digital audio workstation so the port number is always set to zero.
+To support output MIDI events, the properties file of the plugin must contain the entry `midiout true` (default is `midiout false`). In the patch, use the MIDI objects `[noteout]`, `[ctlout]`, `[bendout]`, `[touchout]`, `[polytouchout]`, `[pgmout]` and `[midiout]` with the standard syntax of arguments to send MIDI events. The  MIDI port of the object `[midiout]` doesn't seem to be supported by the digital audio workstation so the port number is always set to zero.
 
 <p align="center">
 <img width="427" alt="MIDI Out Example" src="./.images/MIDI-Out.png">
@@ -155,11 +155,13 @@ To support output MIDI events, the properties file of the plugin must contains t
 
 #### MIDI Only
 
-If the plugin doesn't process any audio signal, the audio processing can be bypassed using the entry `midionly true`  in the properties file of the plugin (default is `midionly false`). This option optimizes the plugin and help the digital audio workstation to manage the audio chain.
+If the plugin doesn't process any audio signal, the audio processing can be bypassed using the entry `midionly true`  in the properties file of the plugin (default is `midionly false`). This option optimizes the plugin and helps the digital audio workstation to manage the audio chain.
+
+**Important**: The VST3 plugins require at least 1 audio channel even for MIDI only plugins otherwise the plugin doesn't receive the sample rate and the sample advancement.
 
 #### Play Head
 
-To support play head information, the properties file of the plugin must contains the entry `playhead true` (default is `playhead false`). In the patch, use the object `[receive playhead]` to retrieve the play head information.
+To support play head information, the properties file of the plugin must contain the entry `playhead true` (default is `playhead false`). In the patch, use the object `[receive playhead]` to retrieve the play head information.
 
 <p align="center">
 <img width="488" alt="MIDI Play Head Example" src="./.images/MIDI-Playhead-1.png">
@@ -169,7 +171,7 @@ The object outputs lists of messages with different symbol selectors that can be
 - `playing` followed by one number: `1` is the transport is currently looping and otherwise `0`.
 - `recording` followed by one number: `1` is the transport is currently recording and otherwise `0`.
 - `looping` followed by three numbers: `1` is the transport is currently looping and otherwise `0`, the start position of the loop in units of quarter-notes and the end position of the loop in units of quarter-notes.
-- `edittime` followed by one number: the position of the start of the timeline is seconds.
+- `edittime` followed by one number: the position of the start of the timeline in seconds.
 - `framerate` followed by one number: the video frame rate, if applicable.
 - `bpm` followed by one number: the tempo in beats per minute.
 - `lastbar` followed by one number: the position of the start of the last bar, in units of quarter-notes.
@@ -180,7 +182,7 @@ The object outputs lists of messages with different symbol selectors that can be
 <img width="443" alt="MIDI Play Head Example" src="./.images/MIDI-Playhead-2.png">
 </p>
 
-These information can be used to control the patch. For example, using the current play head position in units of quarter-notes with the time signature and the last bar information can be used to compute the play head position in the current bar that can trigger a MIDI note. Here is an example ([patch](./.patches/PlayHead.pd)):
+This information can be used to control the patch. For example, using the current play head position in units of quarter-notes with the time signature and the last bar information can be used to compute the play head position in the current bar that can trigger a MIDI note. Here is an example ([patch](./.patches/PlayHead.pd)):
 
 ---
 
@@ -190,7 +192,7 @@ This section covers the various methods to control the data related to the plugi
 
 #### Parameters
 
-A parameter represents an aspect of the plugin engine with a number, such as the frequency of a ring modulation for example. Parameters are used to record and play automations, save and recall presets, and so on. Thus, the parameters are part of the protocol that allows digital audio workstations to control the plugin engine in a real time context.
+A parameter represents an aspect of the plugin engine with a number, such as the frequency of ring modulation for example. Parameters are used to record and play automations, save and recall presets, and so on. Thus, the parameters are part of the protocol that allows digital audio workstations to control the plugin engine in a real-time context.
 
 The use of the parameters first requires defining them and then creating the communication system in the patch to interact with the digital audio workstations via the plugin.
 
@@ -204,16 +206,16 @@ param;
 **Important**: Digital audio workstations only support the addition or deletion of parameters at the end of the parameter lists. Inserting or deleting parameters in the middle of the list breaks the compatibility of automations and presets.
 
 By default, a parameter is just a value between `0` and` 1`. A set of optional arguments can be used after the `param` entry to define several aspects of their properties using options.  
-A dash `-`  with a name allows to define an option. The options are:
+A dash `-`  with a name allows defining an option. The options are:
 
 - `name` followed by a string of characters defines the name, for example `-name Frequency `. May contain spaces and special characters other than minus (`-`).
 - `label` followed by a string of characters defines the label, for example `-name Hertz`.
 - `min` followed by a number defines the minimum value, for example `-min 20` (the default is `-min 0`).
 - `max` followed by a number defines the maximum value, for example `-max 44100` (the default is `-max 1`).
 - `default` followed by a number defines the default value, for example `-default 220` (the default is the minimum value).
-- `nsteps` followed by a number defines the number of step between the minimum and the maximum values, for example a switch has two steps `-nsteps 2` (the default is `-nsteps 0` for continuous values).
+- `nsteps` followed by a number defines the number of steps between the minimum and the maximum values, for example, a switch has two steps `-nsteps 2` (the default is `-nsteps 0` for continuous values).
 - `auto` followed by a boolean value defines if the parameter is automatable, for example `-auto false`, (the default is `-auto true`).
-- `meta` followed by a boolean value defines  if the parameter is meta-parameter (if it controls other parameters), for example `-meta true`, (the default is `-meta false`).
+- `meta` followed by a boolean value defines if the parameter is meta-parameter (if it controls other parameters), for example `-meta true`, (the default is `-meta false`).
 - `list` followed by a list of strings of characters enable the list mode of the parameter. The graphical interface no longer displays number but the elements of the list depending on the current value of the parameter. With the list mode, the minimum value is zero, the maximum value is the number of elements in the list minus one and the number of steps is the number of elements in the list (thus these options are no more supported). The elements of the list are separated by slash `/`, for example `-list Triangular/Sawtooth/Square`. Elements may contain spaces, but not the minus character (`-`). The element names are purely for usability, and the index (starting from 0) of the selected option is the value which will be stored and sent to your patch.
 
 Here are examples of parameters definition:
@@ -232,7 +234,7 @@ And here is the resulting interface in the digital audio workstation with the de
 <img width="433" alt="Parameter Representation" src="./.images/Parameter-1.png">
 </p>
 
-At each DSP tick, the plugin sends the current values of all parameters. In the patch, use the object `[receive param]` to retrieve these values as two-item lists that contain the index of the parameter followed by its value. So to select the value of a particular parameter, use the object `[route]` with the index of the argument parameter, for example use `[route 1]` to select the value of the first parameter. Parameter indices start at 1 and lists are sent in ascending order. The set of values are sent each time, ie all 64 samples, even if the digital audio workstation has not changed them. Thus, to avoid repeated and unnecessary calculations, most uses require filtering the redundant values with the object `[change]`. The values sent are not normalized and cover the same ranges of values as those defined in their definitions. Finally, since the values ​​of the parameters are used in real time, if they directly control or modify audio signals, pay attention to their changes does not generate audio glitches or crackles. Here is an example ([patch](./.patches/Parameter-Receive.pd)):
+At each DSP tick, the plugin sends the current values of all parameters. In the patch, use the object `[receive param]` to retrieve these values as two-item lists that contain the index of the parameter followed by its value. So to select the value of a particular parameter, use the object `[route]` with the index of the argument parameter, for example, use `[route 1]` to select the value of the first parameter. Parameter indices start at 1 and lists are sent in ascending order. The set of values are sent each time, ie all 64 samples, even if the digital audio workstation has not changed them. Thus, to avoid repeated and unnecessary calculations, most uses require filtering the redundant values with the object `[change]`. The values sent are not normalized and cover the same ranges of values as those defined in their definitions. Finally, since the values ​​of the parameters are used in real time, if they directly control or modify audio signals, pay attention to their changes does not generate audio glitches or crackles. Here is an example ([patch](./.patches/Parameter-Receive.pd)):
 
 <p align="center">
 <img width="273" alt="Parameter Receive" src="./.images/Parameter-2.png">
@@ -246,9 +248,9 @@ It is also possible to change the parameter values from the patch and to notify 
 
 Changing the parameter values from the patch is essentially useful when using dedicated graphical interfaces. Refer to this [section](#graphical-interface) to understand how to set up this mechanism.
 
-A better way to manage large number of parameter is explained in this [issue](https://github.com/pierreguillot/Camomile/issues/121#issuecomment-404784189).
+A better way to manage a large number of parameters is explained in this [issue](https://github.com/pierreguillot/Camomile/issues/121#issuecomment-404784189).
 
-A set of objects to help manage parameters are included with the example plugins: `[param.change]`, `[param.set]` and `[param.get]`. To use them in your patch, copy the corresponding files from an example plugin to your plugin folder. `[param.change]` has no inlets or outlets and manages parameter communication between the patch and camomile. You only need to make one of these per plugin.
+A set of objects to help manage parameters are included with the example plugins: `[param.change]`, `[param.set]` and `[param.get]`. To use them in your patch, copy the corresponding files from an example plugin to your plugin folder. `[param.change]` has no inlets or outlets and manages parameter communication between the patch and camomile. You only need to make one of this per plugin.
 
 `[param.set param-index recieve-ID]` takes up to two arguments: the index number of the parameter (required), and a receive ID to listen on (optional). Sending a value to this object’s inlet, or to the receive ID registered as the second argument, updates the parameter’s value.
 
@@ -258,7 +260,7 @@ Bear in mind that using these objects to interface between UI elements and your 
 
 #### Programs
 
-Most digital audio workstations offer the ability to save plugin states in the form of presets, called programs, which can then be reloaded. The various plugin formats offer methods allowing the plugin on the one hand, to save in a file all the data necessary for the recall of a state and on the other hand, to recover this data from a file . These methods are usually also used when recording and opening a project. Basically, the plugin automatically saves the current value of each parameter when writing the file and retrieves these values ​​when reading the file. It is also possible to save and read additional data that can not be represented by parameters such as the contents of an audio buffer for example or simply text.
+Most digital audio workstations offer the ability to save plugin states in the form of presets, called programs, which can then be reloaded. The various plugin formats offer methods allowing the plugin, on the one hand, to save in a file all the data necessary for the recall of a state and on the other hand, to recover this data from a file. These methods are usually also used when recording and opening a project. Basically, the plugin automatically saves the current value of each parameter when writing the file and retrieves these values ​​when reading the file. It is also possible to save and read additional data that can not be represented by parameters such as the contents of an audio buffer for example or simply text.
 
 When saving a program, the plugin sends a message `bang` to the patch via the object `[receive save]`. When receiving this notification in the patch, send a list starting with the symbol `[save ...(`  to the object `[send camomile]` to save the arguments of the list as additional data in the program. Several lists can be sent to save distinct data. When loading a program, the plugin sends back the additional data as lists of messages via the object `[receive load]`. If several messages have been saved within the program, all these messages will be returned successively in the same order.
 
@@ -282,7 +284,7 @@ When the internal state of your plugin has changed, you have to notify the host 
 
 It is possible to ignore the saving of the parameters within a program by setting the entry `autoprogram` to` false` (default is `autoprogram true`). In this case, if necessary, saving and reading parameters' values ​​should be done manually during the saving and reading of additional data.
 
-The VST2 and Audio Unit plugin formats support factory programs, integrated directly into the plugin. To create factory a program, add the entry `program` followed by the name of the program in the plugin properties file, for example` program Soft Distortion` or `program Hard Distortion`.The programs will appear within the station. At their selection, the index of the program selected is sent to the patch via the object `[receive program]`, programs are ordered from top to bottom starting by 1 like the parameters. When receiving this notification, it is possible for example to initialize the values of the parameters according to the method defined previously. Here is an example ([patch](./.patches/Program-Factory.pd)):
+The VST2 and Audio Unit plugin formats support factory programs, integrated directly into the plugin. To create factory a program, add the entry `program` followed by the name of the program in the plugin properties file, for example` program Soft Distortion` or `program Hard Distortion`.The programs will appear within the station. At their selection, the index of the program selected is sent to the patch via the object `[receive program]`, programs are ordered from top to bottom starting by 1 as the parameters. When receiving this notification, it is possible for example to initialize the values of the parameters according to the method defined previously. Here is an example ([patch](./.patches/Program-Factory.pd)):
 
 <p align="center">
 <img width="269" alt="Parameter Receive" src="./.images/Program-3.png">
@@ -313,18 +315,18 @@ If the user changes the content of the array by clicking on it, the plugin sends
 
 #### Openpanel and Savepanel Support
 
-From the patch, send the message `[openpanel(` or `[savepanel(` to the plugin via the object `[send camomile]`. The plugin will show a dialog window and once a file has been selected, it will send back a message containing the path of the file selected that can be received via respectively the objects `[receive openpanel]` and `[receive savepanel]`. In the message, you can use an optional argument to use a default path, for example `[openpanel ~/Desktop/(`. Here is an example: [patch](./.patches/Panel.pd).
+From the patch, send the message `[openpanel(` or `[savepanel(` to the plugin via the object `[send camomile]`. The plugin will show a dialogue window and once a file has been selected, it will send back a message containing the path of the file selected that can be received via respectively the objects `[receive openpanel]` and `[receive savepanel]`. In the message, you can use an optional argument to use a default path, for example `[openpanel ~/Desktop/(`. Here is an example: [patch](./.patches/Panel.pd).
 
 
 <img width="213" alt="Panel" src="./.images/Panel.png">
 
-A small patching trick can be used to route the path received depending on which graphical object is clicked. These can be useful if the openpanel or savepanel functionalities must be used for several purposes, for example to load several sound files. Here is an example: [patch](./.patches/PanelDouble.pd).
+A small patching trick can be used to route the path received depending on which graphical object is clicked. These can be useful if the openpanel or savepanel functionalities must be used for several purposes, for example, to load several sound files. Here is an example: [patch](./.patches/PanelDouble.pd).
 
 
 <img width="145" alt="PanelDouble" src="./.images/PanelDouble.png">
 
 
-**Important**: Loading or saving a file from or to your hard drive is time expensive and the operation can generate crackles and glitches and even crashes because audio doesn't wait! To avoid such problem, you should use the flag **-s** in the message sent to camomile to suspend the processing when the plugin send back the results: `[openpanel -s(` or `[savepanel -s(`.  Here is an example: [patch](./.patches/PanelSuspend.pd).
+**Important**: Loading or saving a file from or to your hard drive is time expensive and the operation can generate crackles and glitches and even crashes because the audio doesn't wait! To avoid such problem, you should use the flag **-s** in the message sent to camomile to suspend the processing when the plugin sends back the results: `[openpanel -s(` or `[savepanel -s(`.  Here is an example: [patch](./.patches/PanelSuspend.pd).
 
 <img width="146" alt="PanelSuspend" src="./.images/PanelSuspend.png">
 
@@ -342,7 +344,7 @@ Here is an example:
 
 The future version 1.0.4 will allow to dynamically reload the patch.
 
-As explained previously, some characteristics of the plugin can be changed after the the loading like the audio configurations supported, the parameters, etc. But as all these static characteristics are defined in the text file, nothing prevent to dynamically reload the patch. To do so, you only have to click on the fourth icon of the console (and now the console uses the icons set created by Gregor Cresnar because they are simple and pretty while mine were complicated and ugly).
+As explained previously, some characteristics of the plugin can be changed after the loading like the audio configurations supported, the parameters, etc. But as all these static characteristics are defined in the text file, nothing prevents to dynamically reload the patch. To do so, you only have to click on the fourth icon of the console (and now the console uses the icons set created by Gregor Cresnar because they are simple and pretty while mine were complicated and ugly).
 
 ![reloadicon2](https://user-images.githubusercontent.com/1409918/37651888-ed08d81e-2c39-11e8-9c75-bb35994f505a.png)
 
@@ -354,19 +356,19 @@ This feature can slow a bit the plugin so don't forget to set the value to `fals
 
 ### All Plugin Properties
 
-The properties file is used to defined the behavior of the plugin, here are the properties:
+The properties file is used to define the behaviour of the plugin, here are the properties:
 - **type** defines the type of plugin **effect** or **instrument**. It is important because the user must know which binary to use to generate the plugin. If the binary used is different from the type defined in the text, you will receive a warning in the console.
 - **code** is a 4 character string with at least 1 upper case used by the DAW to identify the plugin. It must be unique per plugin.
 - **compatibility** must be the version of the plugin with which the patch has been created (for example **v1.0.2**). The plugin uses this to ensure that its compatibility with the patch. If the version of the plugin is inferior to the compatibility version then plugin posts a warning.
 - **midiin** defines if the plugin accepts MIDI events, it must be **true** or **false**. It can be used for effect and instrument plugin.
 - **midiout** defines if the plugin generates MIDI events, it must be **true** or **false**. It can be used for effect and instrument plugin.
 - **midionly** defines if the plugin generates and receives only MIDI events **without audio**, it must be **true** or **false**. It can be used for effect and instrument plugin.
-- **playhead** defines if the plugin wants the play head informations, it must be **true** or **false**. It can be used for effect and instrument plugin.
+- **playhead** defines if the plugin wants the play head information, it must be **true** or **false**. It can be used for effect and instrument plugin.
 - **key** defines if the plugin wants to receive key event via the objects **key**, **keyup** and **keyname**, it must be **true** or **false**.
-- **latency** defines the latency of the plugin is samples (can also be changed dynamically).
+- **latency** defines the latency of the plugin in samples (can also be changed dynamically).
 - **taillength** defines the tail length of the plugin is seconds.
 - **bus** defines a new bus for the plugin and must be followed by the number of inputs and the number of output. For example `bus 2 2` if you want to add the support for 2 channels in and 2 channels out and `bus 4 8` if you want to add the support for 4 channels in and 8 channels out. **Important: multi-buses and side chain are still experimental, it could change in the future**
 - **program** defines a new program (preset) for the plugin and must be followed the name of the program. For example `program zozo`. The order of the programs corresponds to their order in the text file from top to bottom.
-- **param** defines a new parameter for the plugin and can be followed by a set of optional arguments. The arguments can be the name **-name**,  the label **-label**, the minimum value **-min**, the maximum value **-max**, the default value **-default**, the number of steps **-nsteps**, if the parameter is automatable **-auto** (it's true by default), if the parameter is a meta parameter (if it controls other parameters, false by default) **-meta**. If you want to create a parameter that displays a list of possible values for a waveform for example you can use the argument **-list** where all possible values are escaped with **/**. In this case, the minimum is 0, the maximum is the number of elements  in the list minus one and the number of steps is the number of elements in the list (if you set one of these options with the list option you will receive a warning in the console). So here are two examples:`param -name Frequency -label Hz -min 0 -max 5000 -default 500;` for a "numeric parameter" or `param -name Waveform -list Triangular/Sawtooth/Square;` for a "list parameter".
+- **param** defines a new parameter for the plugin and can be followed by a set of optional arguments. The arguments can be the name **-name**,  the label **-label**, the minimum value **-min**, the maximum value **-max**, the default value **-default**, the number of steps **-nsteps**, if the parameter is automatable **-auto** (it's true by default) if the parameter is a meta parameter (if it controls other parameters, false by default) **-meta**. If you want to create a parameter that displays a list of possible values for a waveform for example you can use the argument **-list** where all possible values are escaped with **/**. In this case, the minimum is 0, the maximum is the number of elements in the list minus one and the number of steps is the number of elements in the list (if you set one of these options with the list option you will receive a warning in the console). So here are two examples:`param -name Frequency -label Hz -min 0 -max 5000 -default 500;` for a "numeric parameter" or `param -name Waveform -list Triangular/Sawtooth/Square;` for a "list parameter".
 - **image** can be the name of an image file (for example **myimage.png**). The plugin displays the image as the background of the graphical interface.
 - **description** can be a short sentence (for example **A chorus effect**)  or the name of a text file (for example **Infos.txt**). The plugin displays the text in the second tab of the auxiliary window. The text can be used to describe what the plugin does and how to use it but also the author, the credits and the version.
