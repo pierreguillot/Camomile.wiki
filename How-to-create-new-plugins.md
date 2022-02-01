@@ -298,7 +298,11 @@ The VST3 plugin format does not support factory programs. However, most digital 
 
 #### Basic
 
-...
+By default, a Camomile plugin will display the area of the patch which is marked as "graph-on-parent".
+In order to define the area of your patch which you want to be displayed, right-click on any empty space in your patch and click "Properties".
+Check the box labelled "Graph-On-Parent", and click "Apply".
+A red rectangle should appear on your patch; the contents within the rectangle's bounds will be displayed.
+Changing the values under "Range and size" allows you to adjust the size and shape of the rectangle.
 
 #### Array Support
 
