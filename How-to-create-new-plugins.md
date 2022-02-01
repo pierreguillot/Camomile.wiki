@@ -1,7 +1,8 @@
 **Work in progress**: This part of the documentation is still in draft form but do not hesitate to ask questions and propose changes.
 
-## Menu
+## Table of Contents
 
+* [Introduction](#introduction)
 * [Audio](#audio)
   * [Main Audio Bus](#main-audio-bus)
   * [Sample Rate](#sample-rate)
@@ -29,6 +30,49 @@
  * [Dynamic Reload](#dynamic-Reload)
  * [All Plugin Properties](#all-plugin-properties)
 
+---
+### Introduction
+
+The following listing shows the structure of Bulgroz, an example plugin included with Camomile:
+
+```
+Plugins/Examples/Bulgroz/
+├── Bulgroz.pd
+├── Bulgroz.png
+├── Bulgroz.txt
+├── delback~.pd
+├── Infos.txt
+├── param.change.pd
+├── param.get.pd
+├── param.set.pd
+└── program.get.pd
+```
+
+The name of the directory determines the name of the plugin - this is what will show up in your DAW.
+So this plugin's name is "Bulgroz".
+
+#### The main patch
+
+`Bulgroz.pd` is the main patch which the plugin will load, because it has the same name as the plugin directory.
+
+#### Plugin properties file
+
+`Bulgroz.txt` contains information which determines how the Camomile plugin will behave when it is loaded into a DAW.
+For example, the number of [audio channels](#main-audio-bus) is specified in this file, among other things.
+
+The format of the plugin properties file is described in the section [All Plugin Properties](#all-plugin-properties).
+
+#### Other patches
+
+If the main patch uses subpatches or abstractions, be sure to include those patches in the directory as well.
+
+For example, the `Bulgroz.pd` patch uses a `[delback~]` object.
+Thus it expects to find `delback~.pd` in the plugin directory.
+
+#### Miscellaneous
+
+The plugin properties file can specify things like an image to display in the GUI or a plugin description held in a separate text file.
+These are optional, but, of course, if your plugin properties file makes reference to other files, they need to be in the plugin directory as well.
 
 ---
 ### Audio
