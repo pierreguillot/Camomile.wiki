@@ -91,7 +91,7 @@ For example, adding the entry `bus 2 2` enables the support for an audio channel
 <img width="161" alt="Audio-Main-Bus" src="./.images/Audio-Main-Bus.png">
 </p>
 
-When no input channel is necessary, for a synthesizer, for example, using the entry `bus 0 2` enables the support for an audio channels configuration with only two outputs. Or when only an input channel is necessary, for a volume unit meter, for example,  using the entry `bus 1 0` enables the support for an audio channels configuration with only one output.
+When no input channel is necessary, for a synthesizer, for example, using the entry `bus 0 2` enables the support for an audio channels configuration with only two outputs. Or when only an input channel is necessary, for a volume unit meter, for example,  using the entry `bus 1 0` enables the support for an audio channels configuration with only one input.
 
 In theory, a plugin accepts any number of input audio channels and any number of output audio channels, but in practice, most of the digital audio workstations highly restrict the possible configurations. Refer to the documentation of your digital audio workstation to see what are the available configurations.
 
