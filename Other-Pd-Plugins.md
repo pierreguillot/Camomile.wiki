@@ -1,3 +1,4 @@
 - [PdVst~](https://github.com/jyg/pure-data) a Windows VST plugin that loads Pd patches originally developed by Joseph Jarlo and updated by Jean Yves Gratius.
 - [PdLV2](https://github.com/x37v/pdlv2) a Linux LV2 plugin that loads Pd patches originally developed by UnknownError and updated by Alex Norman.
 - [PdPulp](http://pd-pulp.net/) a MacOS VST plugin that loads Pd patches created by Karl Pannek and Oliver Greschke with help from Fabian Renn and Sven Braun.
+- [PlugData](https://github.com/timothyschoen/PlugData) Plugin wrapper around PureData to allow patching in a wide selection of DAWs
